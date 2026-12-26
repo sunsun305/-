@@ -39,6 +39,18 @@ jobs:
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Validate embedded JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          source = pathlib.Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', source, re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f'Expected one inline script, found {len(scripts)}')
+          pathlib.Path('/tmp/kobun-app.js').write_text(scripts[0], encoding='utf-8')
+          PY
+          node --check /tmp/kobun-app.js
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
