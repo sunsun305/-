@@ -310,7 +310,7 @@ function chooseQuestions(mode,count,topic,ids){
 let currentTab="home", quiz=null, cardRun=null, pickedTopic="";
 const NAV=[["home","⌂","ホーム"],["practice","✓","演習"],["cards","▤","カード"],["notes","▣","要点"],["records","◷","記録"]];
 const causeNames=[["接続","接続形・活用形を見誤った"],["意味","候補の意味を混同した"],["文脈","主語・情報源・前後関係を見落とした"],["敬意方向","主語・相手・聞き手を取り違えた"]];
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[c]));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function topicName(id){return (TOPICS.find(t=>t.id===id)||{}).name||id;}
 function speak(txt){
   try{
@@ -320,7 +320,7 @@ function speak(txt){
 }
 function stopSpeak(){try{if(window.StudyBridge&&window.StudyBridge.stop)window.StudyBridge.stop();else if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}
 function renderNav(){
-  document.getElementById("nav").innerHTML=NAV.map(n=>'<button class="'+(currentTab===n[0]?'active':'')+'" onclick="goTab(\\''+n[0]+'\\')"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join("");
+  document.getElementById("nav").innerHTML=NAV.map(n=>'<button class="'+(currentTab===n[0]?'active':'')+'" onclick="goTab(\''+n[0]+'\')"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join("");
 }
 function goTab(t){stopSpeak();quiz=null;cardRun=null;currentTab=t;render();}
 function render(){
@@ -347,7 +347,7 @@ function homeHTML(){
   const rows=TOPICS.map(t=>{const n=QUESTIONS.filter(q=>q.topic===t.id).length;const done=QUESTIONS.filter(q=>q.topic===t.id&&qState(q.id).attempts>0).length;const acc=topicAccuracy(t.id);return '<div class="topic-row"><div class="topic-name">'+t.name+'</div><div class="bar"><i style="width:'+Math.round(done/n*100)+'%"></i></div><div class="topic-meta">'+done+'/'+n+'</div></div>';}).join("");
   return '<section class="hero"><div class="eyebrow" style="color:#e3c68f">TODAY’S STUDY</div><h1>古文を、根拠から<br>読める力に。</h1><p>まずは今日の復習から。知識を思い出し、判断の手順を自分のものにする。</p><div class="hero-line"><div class="hero-count"><strong>'+due+'</strong>問が復習どき<br><span style="font-size:10px;color:#aeb8bd">未学習 '+newCount+'問 · カード復習 '+dueC+'枚</span></div><button class="primary" onclick="startQuiz(12,\'daily\')">今日の12問 →</button></div></section>'+
   '<div class="stat-grid"><div class="stat"><div class="num">'+db.streak+'</div><div class="lbl">連続学習日数</div></div><div class="stat"><div class="num">'+db.xp+'</div><div class="lbl">獲得ポイント</div></div><div class="stat"><div class="num">'+mastered+'</div><div class="lbl">安定した問題</div></div></div>'+
-  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\\'daily\\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\\'weak\\')"><strong>苦手を集中攻略</strong><span>過去の誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習間隔を調整</span></button><button class="action-card" onclick="goTab(\\'notes\\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
+  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\'daily\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\'weak\')"><strong>苦手を集中攻略</strong><span>過去の誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習間隔を調整</span></button><button class="action-card" onclick="goTab(\'notes\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
   '<h2>学習の進み具合</h2><div class="panel"><div class="panel-head"><h3>分野別の演習着手</h3><span class="pill">全'+QUESTIONS.length+'問</span></div><div class="topic-list">'+rows+'</div><p class="tiny" style="margin:12px 0 0">問題数は分野ごとの収録数。未着手の分野を見つけて、学習の偏りを防ぐ。</p></div>'+
   '<div class="panel"><div class="panel-head"><h3>今日の学習手順</h3><span class="pill">目安15分</span></div><div class="list-line"><span>① 復習どきの問題を解く</span><b>5分</b></div><div class="list-line"><span>② 新しい問題で判断を試す</span><b>7分</b></div><div class="list-line"><span>③ 間違いの原因を一つ選ぶ</span><b>3分</b></div><p class="tiny" style="margin:10px 0 0">「正解したか」だけでなく、接続・意味・文脈・敬意方向のどこで迷ったかを残す。</p></div>'+
   '<div class="footer-note">このアプリの問題は、確認済み復習ノートの内容に沿って新規作成した演習です。未確認範囲の知識は収録していません。</div>';
@@ -362,11 +362,11 @@ function startQuiz(count,mode,topic,ids){
 function practiceHTML(){
   if(quiz)return quizHTML();
   const due=dueQuestions().length, weak=QUESTIONS.filter(q=>qState(q.id).lapses>0).length;
-  const topicButtons=TOPICS.map(t=>'<button class="chip '+(pickedTopic===t.id?'active':'')+'" onclick="pickTopic(\\''+t.id+'\\')">'+t.short+' ('+QUESTIONS.filter(q=>q.topic===t.id).length+')</button>').join("");
+  const topicButtons=TOPICS.map(t=>'<button class="chip '+(pickedTopic===t.id?'active':'')+'" onclick="pickTopic(\''+t.id+'\')">'+t.short+' ('+QUESTIONS.filter(q=>q.topic===t.id).length+')</button>').join("");
   return '<div class="section-title"><div><div class="eyebrow">PRACTICE</div><h1>演習する</h1><div class="sub">4択で判定し、根拠まで確認する。</div></div></div>'+
-  '<div class="panel"><div class="panel-head"><h3>復習の優先順位</h3><span class="pill">自動選定</span></div><div class="list-line"><span>復習どき</span><b>'+due+'問</b></div><div class="list-line"><span>過去に間違えた問題</span><b>'+weak+'問</b></div><div class="list-line"><span>未挑戦</span><b>'+QUESTIONS.filter(q=>qState(q.id).attempts===0).length+'問</b></div><button class="primary" style="width:100%;margin-top:12px" onclick="startQuiz(12,\\'daily\\')">復習を優先して12問解く</button></div>'+
-  '<div class="panel"><h3>苦手だけを解く</h3><p class="sub">間違えた問題を優先し、同じ誤りを繰り返している分野を確認する。</p><button class="secondary" style="width:100%" onclick="startQuiz(15,\\'weak\\')">苦手演習を開始</button></div>'+
-  '<h2>分野を指定して演習</h2><div class="tag-row">'+topicButtons+'</div><div class="panel" style="margin-top:13px"><div class="panel-head"><h3>'+(pickedTopic?topicName(pickedTopic):"分野を選択")+'</h3><span class="pill">'+(pickedTopic?QUESTIONS.filter(q=>q.topic===pickedTopic).length+"問":"テーマ別")+'</span></div><p class="sub">特定の分野だけをまとめて解く。出題順は固定せず、復習状況を考慮する。</p><button class="primary" style="width:100%" '+(pickedTopic?'':'disabled')+' onclick="startQuiz(99,\\'topic\\',\\''+(pickedTopic||'')+'\\')">この分野を演習</button></div>';
+  '<div class="panel"><div class="panel-head"><h3>復習の優先順位</h3><span class="pill">自動選定</span></div><div class="list-line"><span>復習どき</span><b>'+due+'問</b></div><div class="list-line"><span>過去に間違えた問題</span><b>'+weak+'問</b></div><div class="list-line"><span>未挑戦</span><b>'+QUESTIONS.filter(q=>qState(q.id).attempts===0).length+'問</b></div><button class="primary" style="width:100%;margin-top:12px" onclick="startQuiz(12,\'daily\')">復習を優先して12問解く</button></div>'+
+  '<div class="panel"><h3>苦手だけを解く</h3><p class="sub">間違えた問題を優先し、同じ誤りを繰り返している分野を確認する。</p><button class="secondary" style="width:100%" onclick="startQuiz(15,\'weak\')">苦手演習を開始</button></div>'+
+  '<h2>分野を指定して演習</h2><div class="tag-row">'+topicButtons+'</div><div class="panel" style="margin-top:13px"><div class="panel-head"><h3>'+(pickedTopic?topicName(pickedTopic):"分野を選択")+'</h3><span class="pill">'+(pickedTopic?QUESTIONS.filter(q=>q.topic===pickedTopic).length+"問":"テーマ別")+'</span></div><p class="sub">特定の分野だけをまとめて解く。出題順は固定せず、復習状況を考慮する。</p><button class="primary" style="width:100%" '+(pickedTopic?'':'disabled')+' onclick="startQuiz(99,\'topic\',\''+(pickedTopic||'')+'\')">この分野を演習</button></div>';
 }
 function pickTopic(t){pickedTopic=t;render();}
 function quizHTML(){
@@ -384,13 +384,13 @@ function quizHTML(){
     const good=quiz.selected===q.a;
     let causeButtons="";
     if(!good){
-      causeButtons='<div class="answer-label">どこで迷った？（誤答原因を記録）</div><div class="cause-list">'+causeNames.map(c=>'<button class="cause '+(quiz.causes[q.id]===c[0]?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\''+c[0]+'\\')">'+c[0]+'</button>').join("")+'</div>';
+      causeButtons='<div class="answer-label">どこで迷った？（誤答原因を記録）</div><div class="cause-list">'+causeNames.map(c=>'<button class="cause '+(quiz.causes[q.id]===c[0]?'selected':'')+'" onclick="setCause(\''+q.id+'\',\''+c[0]+'\')">'+c[0]+'</button>').join("")+'</div>';
     }else{
-      causeButtons='<div class="answer-label">自信の確認</div><div class="cause-list"><button class="cause '+(quiz.causes[q.id]==="根拠まで言えた"?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\'根拠まで言えた\\')">根拠まで言えた</button><button class="cause '+(quiz.causes[q.id]==="正解したが迷った"?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\'正解したが迷った\\')">正解したが迷った</button></div>';
+      causeButtons='<div class="answer-label">自信の確認</div><div class="cause-list"><button class="cause '+(quiz.causes[q.id]==="根拠まで言えた"?'selected':'')+'" onclick="setCause(\''+q.id+'\',\'根拠まで言えた\')">根拠まで言えた</button><button class="cause '+(quiz.causes[q.id]==="正解したが迷った"?'selected':'')+'" onclick="setCause(\''+q.id+'\',\'正解したが迷った\')">正解したが迷った</button></div>';
     }
     feedback='<div class="answer-box '+(good?'good':'bad')+'"><div class="answer-title">'+(good?'正解。判断の根拠を確認しよう':'不正解。正解は '+String.fromCharCode(65+q.a)+'')+'</div><div class="answer-label">解説</div><p>'+esc(q.why)+'</p><div class="answer-label">判断の根拠</div><p>'+esc(q.basis)+'</p>'+causeButtons+'<div class="feedback-actions"><button class="primary" onclick="nextQuestion()">'+(quiz.idx+1===quiz.items.length?'結果を見る':'次の問題へ')+' →</button></div></div>';
   }
-  return '<div class="section-title"><div><div class="eyebrow">PRACTICE / '+esc(topicName(q.topic))+'</div><h1>4択演習</h1></div><button class="audio-btn" onclick="speak(\\''+esc(q.q).replace(/'/g,"\\\\'")+'\\')">読み上げ</button></div>'+
+  return '<div class="section-title"><div><div class="eyebrow">PRACTICE / '+esc(topicName(q.topic))+'</div><h1>4択演習</h1></div><button class="audio-btn" onclick="speak(\''+esc(q.q).replace(/'/g,"\\\'")+'\')">読み上げ</button></div>'+
   '<div class="progress-track" style="margin-bottom:13px"><i style="width:'+pct+'%"></i></div>'+
   '<div class="question-card"><div class="q-top"><span class="q-count">'+(quiz.idx+1)+' / '+quiz.items.length+' 問目</span><span class="q-type">'+esc(topicName(q.topic))+'</span></div><p class="q-text">'+esc(q.q)+'</p><div class="options">'+opts+'</div>'+feedback+'</div>'+
   '<div class="feedback-actions" style="margin-top:12px"><button class="ghost" onclick="quitQuiz()">演習を中断</button></div>';
@@ -441,7 +441,7 @@ function cardsHTML(){
   }
   if(cardRun.idx>=cardRun.items.length)return '<div class="panel finish"><div class="eyebrow">CARD REVIEW COMPLETE</div><div class="big">▤</div><h2>カード確認が完了</h2><p>'+cardRun.items.length+'枚を確認しました。</p><button class="primary" style="width:100%" onclick="closeCards()">カード一覧へ</button></div>';
   const c=cardRun.items[cardRun.idx], back=cardRun.revealed;
-  return '<div class="section-title"><div><div class="eyebrow">FLASH CARD</div><h1>暗記カード</h1></div><span class="q-count">'+(cardRun.idx+1)+' / '+cardRun.items.length+'</span></div><div class="progress-track" style="margin-bottom:13px"><i style="width:'+Math.round(cardRun.idx/cardRun.items.length*100)+'%"></i></div><div class="card-stage" onclick="flipCard()"><div><div class="card-small">'+(back?'ANSWER':'QUESTION')+' · '+esc(topicName(c.topic))+'</div><div class="card-word">'+esc(c.front)+'</div>'+(back?'<div class="card-back">'+esc(c.back)+'</div>':'<div class="card-back" style="font-size:12px;color:#c1c8ca">タップして答えを確認</div>')+'</div></div><div class="btn-row" style="margin:13px 0"><button class="ghost" onclick="speak(\\''+esc(back?c.back:c.front).replace(/'/g,"\\\\'")+'\\')">読み上げ</button><button class="ghost" onclick="flipCard()">'+(back?'問題をもう一度見る':'答えを見る')+'</button></div>'+(back?'<div class="rating-row"><button onclick="rateCard(\\'easy\\')">◎ 即答</button><button onclick="rateCard(\\'hard\\')">△ 迷った</button><button onclick="rateCard(\\'again\\')">× 不明</button></div>':'<p class="tiny" style="text-align:center">答えを見るまで自己評価はできません。</p>')+'<div class="feedback-actions"><button class="ghost" onclick="quitCards()">カードを終了</button></div>';
+  return '<div class="section-title"><div><div class="eyebrow">FLASH CARD</div><h1>暗記カード</h1></div><span class="q-count">'+(cardRun.idx+1)+' / '+cardRun.items.length+'</span></div><div class="progress-track" style="margin-bottom:13px"><i style="width:'+Math.round(cardRun.idx/cardRun.items.length*100)+'%"></i></div><div class="card-stage" onclick="flipCard()"><div><div class="card-small">'+(back?'ANSWER':'QUESTION')+' · '+esc(topicName(c.topic))+'</div><div class="card-word">'+esc(c.front)+'</div>'+(back?'<div class="card-back">'+esc(c.back)+'</div>':'<div class="card-back" style="font-size:12px;color:#c1c8ca">タップして答えを確認</div>')+'</div></div><div class="btn-row" style="margin:13px 0"><button class="ghost" onclick="speak(\''+esc(back?c.back:c.front).replace(/'/g,"\\\'")+'\')">読み上げ</button><button class="ghost" onclick="flipCard()">'+(back?'問題をもう一度見る':'答えを見る')+'</button></div>'+(back?'<div class="rating-row"><button onclick="rateCard(\'easy\')">◎ 即答</button><button onclick="rateCard(\'hard\')">△ 迷った</button><button onclick="rateCard(\'again\')">× 不明</button></div>':'<p class="tiny" style="text-align:center">答えを見るまで自己評価はできません。</p>')+'<div class="feedback-actions"><button class="ghost" onclick="quitCards()">カードを終了</button></div>';
 }
 function flipCard(){if(!cardRun)return;cardRun.revealed=!cardRun.revealed;render();}
 function rateCard(level){
