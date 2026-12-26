@@ -137,6 +137,38 @@ details.note[open] summary:after{content:"−"}
 .tiny{font-size:10px;color:var(--muted)}
 .footer-note{font-size:10px;color:#8a8f8e;line-height:1.6;margin:18px 4px}
 @media(min-width:600px){#app{padding:24px 24px}.hero{padding:28px 26px}.q-text{font-size:21px}.question-card{padding:22px}}
+
+/* Quest progression and game feedback */
+.rank-panel{background:linear-gradient(135deg,#263744,#3a4d58);color:#fff;border-radius:18px;padding:15px 16px;margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rank-panel .rank-name{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:18px;font-weight:800}
+.rank-panel .rank-sub{font-size:10px;color:#d5dde0;margin-top:4px}
+.rank-panel .rank-xp{text-align:right;font-size:11px;color:#e6d4ae;white-space:nowrap}
+.rank-panel .rank-xp strong{display:block;font-size:22px;color:#f5dfb7}
+.quest-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:23px 0 11px}
+.quest-head h2{margin:0}
+.quest-head span{font-size:10px;color:var(--muted)}
+.stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stage-card{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:12px;text-align:left;color:var(--ink);min-width:0;box-shadow:0 3px 12px rgba(37,39,40,.025)}
+.stage-card strong{display:block;font-size:12px;line-height:1.45;margin:5px 0}
+.stage-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45}
+.stage-card .stage-state{font-size:9px;font-weight:900;letter-spacing:.08em;color:var(--red)}
+.stage-card.cleared{border-color:#91b4a0;background:#f1f7f3}
+.stage-card.cleared .stage-state{color:var(--green)}
+.stage-card.locked{opacity:.58;background:#eeeae2}
+.stage-card:disabled{cursor:default}
+.stage-boss{grid-column:1/-1;background:#f7eee1;border-color:#d9c19a}
+.stage-boss .stage-state{color:#8d6330}
+.combo-pill{font-size:10px;color:#8c5c28;background:#f7ecd9;border-radius:99px;padding:5px 8px;font-weight:850}
+.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.badge-card{border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--card)}
+.badge-card.earned{background:#f5efdf;border-color:#d6c18f}
+.badge-card b{display:block;font-size:11px;margin-bottom:3px}
+.badge-card span{font-size:10px;color:var(--muted);line-height:1.45}
+.badge-card .badge-mark{font-size:15px;margin-right:5px}
+.quest-reward{border-radius:13px;background:#f5efdf;padding:12px;margin:10px 0;font-size:12px;line-height:1.65}
+.stage-desc{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 11px}
+@media(max-width:370px){.stage-grid{grid-template-columns:1fr}.stage-boss{grid-column:auto}.hero h1{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -228,7 +260,59 @@ const QUESTIONS = [
 {id:"vo15",topic:"vocab",q:"「ものす」の意味の取り方として正しいのは？",opts:["常に「ものをする」","いる・ある／する。具体的な動作は文脈で補う","必ず死ぬ","必ず申し上げる"],a:1,why:"「ものす」は「いる・ある」「する」など。何をしているかは文脈から補う。",basis:"動作内容を勝手に作らず、前後の文で確認する。",tag:"文脈"},
 {id:"vo16",topic:"vocab",q:"「をかし」の意味の扱いとして正しいものは？",opts:["必ず滑稽だ","必ず美しい","興味深い・美しい・かわいい・趣深い・滑稽だ等を文脈で選ぶ","必ず悲しい"],a:2,why:"「をかし」は複数の意味を持つ。対象や場面から、興味深い・美しい・かわいい・趣深い・滑稽だ等を選ぶ。",basis:"単語帳の訳を一つに固定せず、対象と場面を確かめる。",tag:"文脈"},
 {id:"vo17",topic:"vocab",q:"古文の「あはれなり」の意味として教材ノートにあるのは？",opts:["感慨深い","騒がしい","難しい","幼い"],a:0,why:"「あはれなり」は「感慨深い」。感動・しみじみとした気持ちを捉える。",basis:"現代語の単純な「かわいそう」だけに限定しない。",tag:"意味"},
-{id:"vo18",topic:"vocab",q:"「おきつ（掟つ）」の意味は？",opts:["決める。死の場面では遺言する","消える・死ぬ","優雅だ","連れて行く"],a:0,why:"「おきつ」は「決める」。死の場面では「遺言する」の意味になる場合がある。",basis:"誰が何を決めたか、場面が死に関わるかを確認する。",tag:"文脈"}
+{id:"vo18",topic:"vocab",q:"「おきつ（掟つ）」の意味は？",opts:["決める。死の場面では遺言する","消える・死ぬ","優雅だ","連れて行く"],a:0,why:"「おきつ」は「決める」。死の場面では「遺言する」の意味になる場合がある。",basis:"誰が何を決めたか、場面が死に関わるかを確認する。",tag:"文脈"},
+  {"id":"na07","topic":"nari","q":"「庭の花、いとあざやかなり。」の「なり」はどの種類？","opts":["断定の助動詞","伝聞・推定の助動詞","形容動詞ナリ活用の語尾","動詞「なる」"],"a":2,"why":"「あざやかなり」全体で状態を表す形容動詞。ここでの「なり」はナリ活用の語尾。","basis":"「〜である」と訳す助動詞か、一語の形容動詞かを見分ける。","tag":"意味"},
+  {"id":"na08","topic":"nari","q":"「これは我が家なり。」の「なり」は？","opts":["断定の助動詞","伝聞・推定の助動詞","形容動詞の語尾","動詞「なる」"],"a":0,"why":"「我が家」は体言で、「これは我が家である」と断定している。","basis":"体言＋なりで「〜である」が自然に成立する。","tag":"接続"},
+  {"id":"na09","topic":"nari","q":"「遠くに笛の音すなり。」の「なり」を伝聞・推定と考える手がかりは？","opts":["「笛」が体言だから","笛の音という聴覚情報をもとに判断しているから","「す」が形容動詞だから","「なり」は必ず動詞だから"],"a":1,"why":"笛の音を情報源として「音がするようだ」と判断している。音・声は伝聞・推定を考える手がかりになる。","basis":"接続だけで決めず、何を根拠に判断しているかを見る。","tag":"文脈"},
+  {"id":"na10","topic":"nari","q":"「人の来るなり。」だけでは「なり」の種類を確定しにくいのはなぜ？","opts":["「来る」が体言だから","「来る」は終止形と連体形が同じ形で、接続だけでは候補が重なるから","「なり」は活用しないから","「来る」はラ変動詞だから"],"a":1,"why":"「来る」は終止形と連体形が同じ形。形だけでは断定・伝聞推定の候補を完全に分けられず、文脈や情報源が必要。","basis":"形が同じなら、訳を仮に入れ、前後関係・情報源で判断する。","tag":"文脈"},
+  {"id":"na11","topic":"nari","q":"「いと静かなる夜」の「なる」は何の活用形？","opts":["断定の助動詞「なり」の連体形","伝聞・推定の助動詞「なり」の連体形","形容動詞「静かなり」の連体形","動詞「なる」の未然形"],"a":2,"why":"「静かなり」という形容動詞が、後ろの体言「夜」を修飾する連体形「静かなる」になっている。","basis":"「静かだ」という一語の状態表現かを確認する。","tag":"接続"},
+  {"id":"na12","topic":"nari","q":"「昔、尼になりぬ。」の「なり」を動詞と判断する決め手は？","opts":["「尼である」と断定しているから","「尼になる」という変化を表し、完了の「ぬ」が続くから","音を聞いたから","形容動詞の語尾だから"],"a":1,"why":"「尼になる」という変化を表す動詞「なる」の連用形。後ろの「ぬ」は完了の助動詞。","basis":"「〜になる」と置き換えられるか、後続の語も含めて確かめる。","tag":"意味"},
+  {"id":"na13","topic":"nari","q":"「なり」の候補を絞ったあと、断定と伝聞・推定が形だけで決まらない場合に見るべきものは？","opts":["文字数","情報源・視点・前後の文脈","句読点の数","現代語の語感だけ"],"a":1,"why":"断定と伝聞・推定は接続の形が重なる場合がある。何を見聞きしたのか、誰の視点なのか、前後の内容を合わせて決める。","basis":"接続→仮の訳→情報源・文脈の順で判断する。","tag":"文脈"},
+  {"id":"ni10","topic":"ni","q":"「夜明けに都を出づ。」の「に」は？","opts":["完了「ぬ」の連用形","時を表す格助詞","接続助詞","断定「なり」の連用形"],"a":1,"why":"「夜明け」は動作が行われる時を示し、「に」は時間を表す格助詞。","basis":"名詞と述語の時間関係を示しているかを見る。","tag":"意味"},
+  {"id":"ni11","topic":"ni","q":"「友に文を送る。」の「に」は？","opts":["動作の相手・到達先を示す格助詞","完了「ぬ」の連用形","形容動詞の連用形","接続助詞"],"a":0,"why":"「友」は文を送る相手。「に」は動作の向かう先を示す格助詞。","basis":"誰に向けた動作かを、述語「送る」との関係で確認する。","tag":"意味"},
+  {"id":"ni12","topic":"ni","q":"「人の来るに、門を開く。」の「に」は？","opts":["時間の格助詞","断定「なり」の連用形","連体形に続き、前後の節をつなぐ接続助詞","副詞の一部"],"a":2,"why":"「人の来る」という連体形を含む節に続き、「人が来たところで門を開く」と前後をつなぐ。","basis":"「に」の前が連体形か、後ろに別の節が続くかを見る。","tag":"接続"},
+  {"id":"ni13","topic":"ni","q":"「風に吹かる。」の「に」は？","opts":["風という動作主・原因を示す格助詞","完了「ぬ」の連用形","接続助詞","形容動詞の語尾"],"a":0,"why":"「風」は吹く動きの原因・動作主にあたり、「に」は名詞と述語の関係を示す格助詞。","basis":"「何によって／何に吹かれて」と、述語との関係を考える。","tag":"意味"},
+  {"id":"ni14","topic":"ni","q":"「つひに帰りぬ。」の「に」を識別するとき、適切な扱いは？","opts":["格助詞として独立させる","副詞「つひに」の一部として捉える","完了「ぬ」の連用形とする","接続助詞とする"],"a":1,"why":"「つひに」全体で「とうとう・最後には」という副詞。語末の「に」だけを切り出さない。","basis":"最初に対象の文字が独立した助詞・助動詞なのか確認する。","tag":"文脈"},
+  {"id":"ni15","topic":"ni","q":"「心静かに書を読む。」の「に」は？","opts":["形容動詞ナリ活用の連用形","時間の格助詞","接続助詞","完了「ぬ」の連用形"],"a":0,"why":"「静かなり」という形容動詞が連用形「静かに」となり、動作の様子を表している。","basis":"「静かなり」の活用として説明できるかを見る。","tag":"接続"},
+  {"id":"ni16","topic":"ni","q":"接続助詞「に」の訳を一つに固定しない方がよい理由は？","opts":["いつも意味がないから","前後の節の関係により「すると・ところ・ので・のに」などに変わるから","必ず逆接になるから","後ろに体言しか来ないから"],"a":1,"why":"接続助詞「に」は、前後の出来事の関係に応じて複数の訳し方を取る。","basis":"「に」の前後を一つのまとまりとして読み、時間・原因・逆接などの関係を判断する。","tag":"文脈"},
+  {"id":"ru09","topic":"ruru","q":"四段活用動詞「笑ふ」に「る」が付くとき、接続する形は？","opts":["笑ひ（連用形）","笑は（未然形）","笑ふ（已然形）","笑へ（命令形）"],"a":1,"why":"「る」は四段・ナ変・ラ変動詞の未然形に接続する。「笑ふ」の未然形は「笑は」。","basis":"意味を考える前に、動詞の活用種類と未然形を確認する。","tag":"接続"},
+  {"id":"ru10","topic":"ruru","q":"上一段活用動詞「見る」に「る／らる」を付けるとき、基本の形は？","opts":["見＋る","見＋らる","見＋す","見＋しむ"],"a":1,"why":"四段・ナ変・ラ変以外の動詞には、未然形＋「らる」が基本。「見る」の未然形は「見」。","basis":"動詞の活用種類を先に判定し、「る」か「らる」かを決める。","tag":"接続"},
+  {"id":"ru11","topic":"ruru","q":"「え書かれず。」の「れ」の意味として最も適切なのは？","opts":["受身","尊敬","可能","自発"],"a":2,"why":"「え〜ず」は「〜できない」。ここでは「書くことができない」という可能の意味。","basis":"「え＋動詞＋打消」のまとまり全体で意味を取る。","tag":"接続"},
+  {"id":"ru12","topic":"ruru","q":"「昔のこと、ふと思ひ出でらる。」で自発を考える理由は？","opts":["誰かに思い出させられたから","意志によらず記憶が自然に浮かぶから","主語が高位の人物だから","「え〜ず」があるから"],"a":1,"why":"思い出そうと意図しているのではなく、記憶が自然に浮かぶ。心理・記憶に関わる自発の典型的な考え方。","basis":"その動作・心理が意志的か、自然に生じたものかを区別する。","tag":"文脈"},
+  {"id":"ru13","topic":"ruru","q":"「帝は臣を召さる。」で尊敬を考える根拠は？","opts":["帝が動作を受ける側だから","帝が動作主で、その動作を高めているから","臣が高位の人物だから","「召す」が打消だから"],"a":1,"why":"主語の帝が「召す」という動作を行い、その主語を高めているため尊敬。","basis":"主語・動作主を確定し、その人物を高める文脈かを見る。","tag":"敬意方向"},
+  {"id":"ru14","topic":"ruru","q":"「人に笑はる。」で受身を判断する際に確認する関係は？","opts":["笑った人と、笑われた主語の関係","聞き手と語り手の関係","名詞と形容動詞の関係","時間と場所の関係"],"a":0,"why":"「人に」が動作主で、主語はその動作を受ける側。動作の向きが受身になっている。","basis":"誰が笑うのか、誰が笑われるのかを分ける。","tag":"文脈"},
+  {"id":"ru15","topic":"ruru","q":"「る・らる」の4つの意味を判断するとき、最も適切な考え方は？","opts":["「る」なら尊敬、「らる」なら受身と決める","主語・動作主・打消構文・心理動詞・文脈を組み合わせる","直前の文字だけで決める","必ず一つの意味しかないと決めつける"],"a":1,"why":"同じ助動詞が受身・尊敬・可能・自発を表す。どれか一つの形だけで決めず、複数の手がかりを合わせる。","basis":"接続を確認した後、構文・主語・動作主・心理の性質・前後関係を確認する。","tag":"文脈"},
+  {"id":"ke08","topic":"keigo","q":"「帝に申し上げます」と述べるとき、謙譲語が高める相手は？","opts":["話し手自身","動作の向かう先である帝","文の主語だけ","作者"],"a":1,"why":"謙譲語は動作の向かう先・相手を高める。ここでは「帝」が敬意の対象。","basis":"動作主と動作の相手を分け、誰に動作が向かうかを確認する。","tag":"敬意方向"},
+  {"id":"ke09","topic":"keigo","q":"地の文で「帝、御覧ず」と書かれている場合、敬意の出発点として考えるのは？","opts":["語り手・作者側","登場人物のうち最も低い人","読者だけ","必ず帝自身"],"a":0,"why":"地の文では、語り手・作者側から誰を高めているのかを考える。","basis":"地の文か会話文かを先に区別する。","tag":"敬意方向"},
+  {"id":"ke10","topic":"keigo","q":"会話文に敬語があるとき、敬意の出発点を決める最初の確認は？","opts":["発言者は誰か","文の長さはいくつか","句読点は何個か","場面は昼か夜か"],"a":0,"why":"会話文では、その言葉を発している話し手が敬意の出発点となる。","basis":"話し手と聞き手を確定してから敬語の対象を判断する。","tag":"敬意方向"},
+  {"id":"ke11","topic":"keigo","q":"「帝が臣に文を賜ふ。」で尊敬語が高めているのは？","opts":["文","臣","動作主である帝","聞き手だけ"],"a":2,"why":"「賜ふ」は与える動作をする高位の主語を高める尊敬語として働く。","basis":"誰が動作をするかを先に補い、敬意の対象を確定する。","tag":"敬意方向"},
+  {"id":"ke12","topic":"keigo","q":"「臣が帝に文を奉る。」の「奉る」の基本的な敬意の向きは？","opts":["主語の臣を高める尊敬","動作の相手である帝を高める謙譲","聞き手だけに向けた丁寧","敬意を表さない"],"a":1,"why":"「奉る」は基本的に「差し上げる」という謙譲。文を差し上げる相手である帝を高める。","basis":"動作主は臣、動作の向かう先は帝と分けて考える。","tag":"敬意方向"},
+  {"id":"ke13","topic":"keigo","q":"丁寧語が含まれる文を読んでも、丁寧語だけからは決められないことは？","opts":["聞き手への丁寧さ","文末の丁寧な調子","動作の主語が誰か","話し手が丁寧に述べていること"],"a":2,"why":"丁寧語は聞き手に対する丁寧さを表すが、それだけで主語や動作主は決められない。","basis":"丁寧さと主語の特定は別の問題として考える。","tag":"文脈"},
+  {"id":"ke14","topic":"keigo","q":"一文に尊敬語と謙譲語が同時に現れた場合、適切な読み方は？","opts":["どちらかが誤りなので一方を消す","文全体を一つの敬語にまとめる","語ごとに動作主と相手を確かめ、敬意の対象を分ける","丁寧語に読み替える"],"a":2,"why":"高位の主語と高位の客体が同時に登場する文では、尊敬と謙譲が共存することがある。","basis":"敬語一語ごとに、誰のどの動作を表し、誰を高めるかを確認する。","tag":"敬意方向"},
+  {"id":"us10","topic":"usage","q":"「帝に文を奉る。」の「奉る」が「差し上げる」と訳される場合、分類は？","opts":["本動詞の謙譲語","補助動詞の尊敬語","丁寧語","接続助詞"],"a":0,"why":"「奉る」自体が「差し上げる」という中心動作を表しているため本動詞。相手を高める謙譲語。","basis":"語自体が中心動作を担うか、前の動作に敬意を添えるだけかを見る。","tag":"敬意方向"},
+  {"id":"us11","topic":"usage","q":"教材ノートで確認した「奉る」の尊敬用法があり得るのは、どのような場合？","opts":["誰が主語でも、文末なら尊敬","高位の人物が衣食乗に関わる動作をする場合","必ず会話文の場合","打消表現がある場合"],"a":1,"why":"「奉る」は基本的に謙譲だが、高位の人物の衣食乗に関わる動作では尊敬用法がある。","basis":"語だけで意味を固定せず、主語の身分と動作の種類を見る。","tag":"文脈"},
+  {"id":"us12","topic":"usage","q":"高位の人物が食事をする文脈で「奉る」に考えられる意味は？","opts":["差し上げるだけ","召し上がる（尊敬）","申し上げるだけ","聞こえる"],"a":1,"why":"高位の人物が衣食乗に関わる動作をする場合、「奉る」に尊敬の意味が生じることがある。","basis":"主語が誰か、衣食乗の動作かを確認する。","tag":"文脈"},
+  {"id":"us13","topic":"usage","q":"「遠くに鐘の音聞こゆ。」の「聞こゆ」はどの意味？","opts":["高位の相手に申し上げる","世間の評判になる","音が耳に届く","丁寧に述べる"],"a":2,"why":"鐘の音が遠くから届く場面なので「聞こえる」。","basis":"音・評判・相手への発話のどの場面かを文脈で判断する。","tag":"文脈"},
+  {"id":"us14","topic":"usage","q":"「世に名聞こゆ。」の「聞こゆ」の意味は？","opts":["音が耳に届く","評判になる","申し上げる","仕える"],"a":1,"why":"「世に名が知られる」という文脈なので「評判になる」。","basis":"「世に名」という語の組合せが示す内容から意味を取る。","tag":"文脈"},
+  {"id":"us15","topic":"usage","q":"「たまへば」の二つの読みを区別するとき、決め手になるのは？","opts":["文字の形だけ","四段・下二段の活用と「ば」の意味、前後の文脈","文末の句点","主語の人数だけ"],"a":1,"why":"尊敬の四段なら已然形＋ばで「〜すると／ので」、謙譲の下二段なら未然形＋ばで「もし〜なら」。","basis":"同形の「たまへ」でも、活用の違いと条件・確定条件の意味を照合する。","tag":"接続"},
+  {"id":"us16","topic":"usage","q":"「御前に侍り。」の「侍り」を本動詞と判断する手がかりは？","opts":["「御前にいる・お仕えする」という中心動作を表しているから","必ず文末にあるから","丁寧語は本動詞にならないから","「に」の後ろにあるから"],"a":0,"why":"ここでは「御前にいる・お仕えする」という動作・状態を「侍り」自体が表す。","basis":"その語を取り除いたとき、中心となる動作が残るかを確認する。","tag":"意味"},
+  {"id":"da04","topic":"dani","q":"「だに」を「〜だけ」とだけ覚えてしまうと不十分なのはなぜ？","opts":["「だに」は常に打消だから","基本は「〜でさえ」で、Aを例にBとの程度差を読むから","必ず時間を表すから","名詞にしか付かないから"],"a":1,"why":"「Aだに〜、まいてBは〜」では、AでさえそうなのだからBはなおさら、という比較・強調を作る。","basis":"「だに」の基本訳と、その後の「まいて」との関係をセットで確認する。","tag":"意味"},
+  {"id":"da05","topic":"dani","q":"「まいて」の役割として最も適切なのは？","opts":["前の内容を打ち消す","「まして」と、Bの方がなおさらだとつなぐ","過去の出来事を表す","場所を示す"],"a":1,"why":"「まいて」は「まして」。Aでさえそうなのだから、Bはなおさらという関係を作る。","basis":"AとBの程度・当然性を比べる。","tag":"文脈"},
+  {"id":"da06","topic":"dani","q":"「すら〜いはんや」が「だに〜まいて」と関連づけられるのはなぜ？","opts":["どちらも過去を表すから","どちらもAでさえそうならBはなおさら、という強調の方向だから","どちらも敬語だから","どちらも場所を示すから"],"a":1,"why":"教材ノートでは「すら〜いはんや」も、AでさえそうならBはなおさらという比較・強調の表現として関連づけられている。","basis":"語の置き換えだけでなく、AとBの関係を確認する。","tag":"意味"},
+  {"id":"da07","topic":"dani","q":"「だに〜まいて」を読むとき、AとBの関係を確定するために必要なのは？","opts":["AとBの語数を数える","前後からA・Bを取り出し、どちらの程度が強いか比べる","必ずBを主語にする","「まいて」を過去と訳す"],"a":1,"why":"Aを最低限の例として提示し、Bがそれ以上に当てはまることを読むため、二つの内容の程度を比べる。","basis":"省略を補う場合も、前後の対比を根拠にする。","tag":"文脈"},
+  {"id":"da08","topic":"dani","q":"「Aだに〜。まいてBは〜。」の構造を最も正確に説明しているのは？","opts":["Aだけが成立し、Bは否定される","Aでさえそうなのだから、Bはなおさらそうだ","AがBの原因である","AとBが反対の内容である"],"a":1,"why":"Aを極端な例・最低限の例として示し、程度や当然性がより強いBを「まして」と押し出す。","basis":"AとBの程度差を読み、逆接や原因に取り違えない。","tag":"意味"},
+  {"id":"vo19","topic":"vocab","q":"古文単語「やうやう」の意味を文脈で選ぶとき、候補として確認するのは？","opts":["だんだん／さまざま","急に／必ず","少しも〜ない","すばらしい／めでたい"],"a":0,"why":"教材ノートで確認した「やうやう」には「だんだん」「さまざま」の意味がある。","basis":"一つの訳に固定せず、時間の変化か種類の多さかを本文から判断する。","tag":"文脈"},
+  {"id":"vo20","topic":"vocab","q":"「いかでか」の意味を判断するとき、文脈と合わせて確かめることは？","opts":["疑問・反語「どうして〜か」か、願望に関わる「なんとかして」か","必ず「すばらしい」と訳す","必ず過去を表す","後ろに名詞があるかだけ"],"a":0,"why":"「いかでか」は「どうして〜か」という疑問・反語のほか、「なんとかして」という方向もある。","basis":"文全体が問い・反語なのか、実現したい願いなのかを読む。","tag":"文脈"},
+  {"id":"vo21","topic":"vocab","q":"「とし（疾し）」の意味として教材ノートにあるものは？","opts":["年齢が高い","早い","悲しい","珍しい"],"a":1,"why":"ここでの「とし」は「疾し」と書き、「早い」という意味。","basis":"同じ音の現代語や別の語と混同せず、古語の意味を確認する。","tag":"意味"},
+  {"id":"vo22","topic":"vocab","q":"「おきつ（掟つ）」の基本的な意味は？","opts":["決める。死の場面では遺言する","消える・いなくなる","連れ添う・結婚する","病気になる"],"a":0,"why":"「おきつ」は「決める」。死に関わる場面では「遺言する」となる場合がある。","basis":"場面が死に関わるか、何を決める動作かを確認する。","tag":"文脈"},
+  {"id":"vo23","topic":"vocab","q":"「いとど」の意味として適切なのは？","opts":["ますます・いっそう","まったく〜ない","たくさん","めったにない"],"a":0,"why":"「いとど」は程度がさらに増すことを表す「ますます・いっそう」。","basis":"前後の状態と比べ、程度が増しているかを見る。","tag":"意味"},
+  {"id":"vo24","topic":"vocab","q":"古文の副詞「げに」の意味は？","opts":["なるほど・本当に","どうして","しばらく","まったく〜ない"],"a":0,"why":"「げに」は「なるほど」「本当に」と、内容を確かめたり肯定したりする語。","basis":"話し手が前の内容を受けて納得・確認しているかを見る。","tag":"意味"},
+  {"id":"vo25","topic":"vocab","q":"「さらに〜打消」のまとまりの意味は？","opts":["ますます〜する","決して／まったく〜ない","少しだけ〜する","すでに〜した"],"a":1,"why":"「さらに」は打消表現と呼応して「まったく〜ない」「決して〜ない」の意味になる。","basis":"「さらに」だけでなく、後ろの打消まで含めて読む。","tag":"接続"},
+  {"id":"vo26","topic":"vocab","q":"「ひがごと」の意味として適切なのは？","opts":["偽り・間違い","評判・寵愛","手紙・書物","連れ添うこと"],"a":0,"why":"「ひがごと」は事実と違うこと、偽りや間違いを表す。","basis":"言葉や行動が正しいか、誤り・偽りとして述べられているかを確認する。","tag":"意味"},
+  {"id":"vo27","topic":"vocab","q":"古文単語「あまた」の意味は？","opts":["少し","たくさん・数多く","早く","不思議に"],"a":1,"why":"「あまた」は数や量が多いことを表す。","basis":"現代語の似た音に引っ張られず、数量表現として捉える。","tag":"意味"},
+  {"id":"vo28","topic":"vocab","q":"「いと」の基本的な意味は？","opts":["非常に・たいそう","どうして","とうとう","めったに"],"a":0,"why":"「いと」は程度を強める「非常に・たいそう」。","basis":"後ろの形容詞・形容動詞などの程度を強めているかを見る。","tag":"意味"},
+  {"id":"vo29","topic":"vocab","q":"「としごろ」の意味を選ぶとき、適切なのは？","opts":["長年・長い年月","早朝だけ","その年のうち","若いころだけ"],"a":0,"why":"「としごろ」は長年・長い年月を表す。","basis":"一時点の年齢ではなく、継続した時間の長さを捉える。","tag":"意味"},
+  {"id":"vo30","topic":"vocab","q":"「くちをし」の意味として適切なのは？","opts":["残念だ・情けない","すばらしい","満足する","連れて行く"],"a":0,"why":"「くちをし」は期待に反して残念だ、情けないという評価を表す。","basis":"何が期待に届かなかったのか、前後の評価を読む。","tag":"文脈"}
 ];
 
 const CARDS = [
@@ -256,7 +340,42 @@ const CARDS = [
 {id:"c22",topic:"usage",front:"「聞こゆ」の主な意味の分岐は？",back:"音が聞こえる／評判になる／高位の相手に申し上げる。"},
 {id:"c23",topic:"dani",front:"「だに」「まいて」の基本の意味は？",back:"だに＝〜でさえ。まいて＝まして。AでさえそうならBはなおさら。"},
 {id:"c24",topic:"vocab",front:"「ゆかし」の意味は？",back:"〜したい（知りたい・見たい・聞きたい等）。"},
-{id:"c25",topic:"vocab",front:"「めでたし」「ありがたし」の意味は？",back:"めでたし＝すばらしい。ありがたし＝めったにない／すばらしい。"}
+{id:"c25",topic:"vocab",front:"「めでたし」「ありがたし」の意味は？",back:"めでたし＝すばらしい。ありがたし＝めったにない／すばらしい。"},
+  {"id":"c26","topic":"nari","front":"「来るなり」の形だけで「なり」を確定できないのは？","back":"「来る」は終止形・連体形が同形。情報源・視点・前後の文脈を確認する。"},
+  {"id":"c27","topic":"nari","front":"「静かなる夜」の「なる」は？","back":"形容動詞「静かなり」の連体形。後ろの体言を修飾する。"},
+  {"id":"c28","topic":"ni","front":"時を表す「に」の見分け方は？","back":"「夜明けに」など、名詞と述語の時間関係を示す格助詞。"},
+  {"id":"c29","topic":"ni","front":"接続助詞「に」の読み方は？","back":"連体形に続き、前後の節をつなぐ。訳は「すると・ところ・ので・のに」など文脈で選ぶ。"},
+  {"id":"c30","topic":"ni","front":"「つひに」の「に」は？","back":"副詞「つひに」の一部。語末だけを独立させない。"},
+  {"id":"c31","topic":"ruru","front":"四段動詞「笑ふ」に「る」が付くときの形は？","back":"未然形「笑は」＋「る」。接続を確かめてから意味を判断する。"},
+  {"id":"c32","topic":"ruru","front":"「え〜ず」は「る・らる」の何の手がかり？","back":"可能。「〜できない」。構文全体で判断する。"},
+  {"id":"c33","topic":"ruru","front":"自発を判断する中心は？","back":"思い出す・感じるなどが、意志によらず自然に生じているか。"},
+  {"id":"c34","topic":"keigo","front":"会話文の敬意の出発点は？","back":"その発言をしている話し手。まず話者と聞き手を確定する。"},
+  {"id":"c35","topic":"keigo","front":"「帝が臣に文を賜ふ」の敬意の対象は？","back":"動作主である帝。尊敬語は基本的に主語を高める。"},
+  {"id":"c36","topic":"keigo","front":"「臣が帝に文を奉る」の敬意の対象は？","back":"動作の相手である帝。謙譲語は動作の向かう先を高める。"},
+  {"id":"c37","topic":"usage","front":"「奉る」の尊敬用法があり得る場面は？","back":"高位の人物が衣食乗に関わる動作をする場合。主語と動作を確認する。"},
+  {"id":"c38","topic":"usage","front":"「聞こゆ」の意味の分岐は？","back":"音が耳に届く／世間の評判になる／高位の相手に申し上げる。場面で決める。"},
+  {"id":"c39","topic":"dani","front":"「まいて」の役割は？","back":"「まして」。AでさえそうならBはなおさら、という程度差を示す。"},
+  {"id":"c40","topic":"vocab","front":"「さらに〜打消」の意味は？","back":"「まったく〜ない」「決して〜ない」。後ろの打消まで一まとまりで読む。"}
+
+];
+
+const QUEST_STAGES = [
+  {id:"nari",name:"第一章 なりの門",enemy:"識別の番人",desc:"4種類の「なり」を接続と文脈で見分ける。"},
+  {id:"ni",name:"第二章 にの迷宮",enemy:"六択の幻影",desc:"「に」を切り出し、6候補を整理する。"},
+  {id:"ruru",name:"第三章 受身の森",enemy:"四つの影",desc:"接続を確認し、受身・尊敬・可能・自発を判定する。"},
+  {id:"keigo",name:"第四章 敬意の城",enemy:"敬意の守門",desc:"主語・相手・聞き手と敬意の方向を読む。"},
+  {id:"usage",name:"第五章 用法の塔",enemy:"本補の番人",desc:"本動詞・補助動詞と敬語の例外を見抜く。"},
+  {id:"dani",name:"第六章 比較の谷",enemy:"ましての巨像",desc:"AとBの程度差を根拠に読む。"},
+  {id:"vocab",name:"第七章 語彙の書庫",enemy:"多義語の番人",desc:"単語を文脈から選び、意味を固定しすぎない。"}
+];
+const ACHIEVEMENTS = [
+  {id:"first",name:"はじめの一歩",desc:"初めて4択問題に挑戦"},
+  {id:"ten",name:"積み重ねの証",desc:"累計10問正解"},
+  {id:"combo5",name:"連続思考",desc:"5問連続正解"},
+  {id:"stage1",name:"冒険の始まり",desc:"最初の章をクリア"},
+  {id:"allStages",name:"七章踏破",desc:"全7章をクリア"},
+  {id:"perfect",name:"一問も落とさず",desc:"演習を全問正解で完了"},
+  {id:"boss",name:"古文攻略者",desc:"最終ボスを撃破"}
 ];
 
 const NOTE_HTML = [
@@ -272,13 +391,13 @@ const NOTE_HTML = [
 ];
 
 const DB_KEY = "kobun_study_v1";
-function freshDB(){return {questions:{},cards:{},logs:[],xp:0,streak:0,lastDay:"",started:0};}
+function freshDB(){return {questions:{},cards:{},logs:[],xp:0,streak:0,lastDay:"",started:0,bestCombo:0,questClears:{},finalBossClear:false,achievements:{}};}
 function loadDB(){
   try{
     const raw=localStorage.getItem(DB_KEY);
     if(!raw)return freshDB();
     const p=JSON.parse(raw);
-    return Object.assign(freshDB(),p,{questions:p.questions||{},cards:p.cards||{},logs:Array.isArray(p.logs)?p.logs:[]});
+    return Object.assign(freshDB(),p,{questions:p.questions||{},cards:p.cards||{},logs:Array.isArray(p.logs)?p.logs:[],questClears:p.questClears||{},achievements:p.achievements||{}});
   }catch(e){return freshDB();}
 }
 let db=loadDB();
@@ -339,24 +458,77 @@ function topicAccuracy(topic){
   let a=0,c=0;qs.forEach(q=>{a+=qState(q.id).attempts;c+=qState(q.id).correct;});
   return a?Math.round(c/a*100):0;
 }
+
+function rankInfo(){
+  const ranks=[{xp:0,name:"古文の旅人",next:160},{xp:160,name:"語彙の探究者",next:420},{xp:420,name:"識別の修行者",next:800},{xp:800,name:"敬意の読解者",next:1250},{xp:1250,name:"古文の達人",next:1800},{xp:1800,name:"古文攻略マスター",next:999999}];
+  let current=ranks[0];for(const r of ranks){if(db.xp>=r.xp)current=r;}
+  return {name:current.name,next:current.next,remaining:Math.max(0,current.next-db.xp)};
+}
+function stageUnlocked(index){return index===0 || !!db.questClears[QUEST_STAGES[index-1].id];}
+function allStagesCleared(){return QUEST_STAGES.every(s=>!!db.questClears[s.id]);}
+function awardAchievement(id){if(!db.achievements[id]){db.achievements[id]=Date.now();saveDB();}}
+function checkAchievements(){
+  const attempts=QUESTIONS.reduce((n,q)=>n+qState(q.id).attempts,0);
+  const correct=QUESTIONS.reduce((n,q)=>n+qState(q.id).correct,0);
+  if(attempts>0)awardAchievement("first");
+  if(correct>=10)awardAchievement("ten");
+  if(db.bestCombo>=5)awardAchievement("combo5");
+  if(db.questClears[QUEST_STAGES[0].id])awardAchievement("stage1");
+  if(allStagesCleared())awardAchievement("allStages");
+  if(db.finalBossClear)awardAchievement("boss");
+}
+function questStageHTML(){
+  const cards=QUEST_STAGES.map((st,i)=>{
+    const open=stageUnlocked(i),cleared=!!db.questClears[st.id];
+    const topic=TOPICS.find(t=>t.id===st.id);
+    const count=QUESTIONS.filter(q=>q.topic===st.id).length;
+    return '<button class="stage-card '+(cleared?'cleared':'')+' '+(!open?'locked':'')+'" '+(!open?'disabled':'')+' onclick="startQuest(\''+st.id+'\')"><span class="stage-state">'+(cleared?'✓ CLEAR':open?'▶ CHALLENGE':'🔒 LOCKED')+'</span><strong>'+(topic?topic.short+' · ':'')+st.name+'</strong><small>'+st.desc+'</small><small style="margin-top:6px">'+count+'問収録 · 挑戦は8問</small></button>';
+  }).join("");
+  const bossOpen=allStagesCleared(),bossCleared=!!db.finalBossClear;
+  const boss='<button class="stage-card stage-boss '+(bossCleared?'cleared':'')+'" '+(!bossOpen?'disabled':'')+' onclick="startBoss()"><span class="stage-state">'+(bossCleared?'★ BOSS CLEAR':bossOpen?'★ FINAL BOSS UNLOCKED':'🔒 全章クリアで解放')+'</span><strong>最終試験 · 古文攻略の大ボス</strong><small>7分野から出題される総合14問。章ごとの知識を横断して判断する。</small></button>';
+  return '<div class="stage-grid">'+cards+boss+'</div>';
+}
+function startQuest(stageId){
+  const idx=QUEST_STAGES.findIndex(s=>s.id===stageId);
+  if(idx<0||!stageUnlocked(idx)){alert("この章はまだ解放されていません。前の章をクリアしよう。");return;}
+  const pool=shuffle(QUESTIONS.filter(q=>q.topic===stageId));
+  const items=pool.slice(0,Math.min(8,pool.length));
+  if(items.length<5){alert("この章の問題数が足りません。");return;}
+  markStudyDay();
+  quiz={items:items,idx:0,answered:false,selected:-1,missed:[],causes:{},correct:0,mode:"quest",stageId:stageId,combo:0,bestCombo:0,xpEarned:0,stageProcessed:false};
+  currentTab="practice";render();
+}
+function startBoss(){
+  if(!allStagesCleared()){alert("全7章をクリアすると挑戦できます。");return;}
+  const perTopic=QUEST_STAGES.map(st=>shuffle(QUESTIONS.filter(q=>q.topic===st.id)).slice(0,2));
+  const items=shuffle(perTopic.flat()).slice(0,14);
+  markStudyDay();
+  quiz={items:items,idx:0,answered:false,selected:-1,missed:[],causes:{},correct:0,mode:"boss",stageId:"boss",combo:0,bestCombo:0,xpEarned:0,stageProcessed:false};
+  currentTab="practice";render();
+}
+
 function homeHTML(){
   const due=dueQuestions().length, newCount=QUESTIONS.filter(q=>qState(q.id).attempts===0).length;
   const dueC=dueCards().length;
-  const totalAttempt=QUESTIONS.reduce((s,q)=>s+qState(q.id).attempts,0);
   const mastered=QUESTIONS.filter(q=>qState(q.id).streak>=2).length;
-  const rows=TOPICS.map(t=>{const n=QUESTIONS.filter(q=>q.topic===t.id).length;const done=QUESTIONS.filter(q=>q.topic===t.id&&qState(q.id).attempts>0).length;const acc=topicAccuracy(t.id);return '<div class="topic-row"><div class="topic-name">'+t.name+'</div><div class="bar"><i style="width:'+Math.round(done/n*100)+'%"></i></div><div class="topic-meta">'+done+'/'+n+'</div></div>';}).join("");
-  return '<section class="hero"><div class="eyebrow" style="color:#e3c68f">TODAY’S STUDY</div><h1>古文を、根拠から<br>読める力に。</h1><p>まずは今日の復習から。知識を思い出し、判断の手順を自分のものにする。</p><div class="hero-line"><div class="hero-count"><strong>'+due+'</strong>問が復習どき<br><span style="font-size:10px;color:#aeb8bd">未学習 '+newCount+'問 · カード復習 '+dueC+'枚</span></div><button class="primary" onclick="startQuiz(12,\'daily\')">今日の12問 →</button></div></section>'+
+  const rank=rankInfo(),cleared=QUEST_STAGES.filter(st=>db.questClears[st.id]).length;
+  const rows=TOPICS.map(t=>{const n=QUESTIONS.filter(q=>q.topic===t.id).length;const done=QUESTIONS.filter(q=>q.topic===t.id&&qState(q.id).attempts>0).length;return '<div class="topic-row"><div class="topic-name">'+t.name+'</div><div class="bar"><i style="width:'+Math.round(done/n*100)+'%"></i></div><div class="topic-meta">'+done+'/'+n+'</div></div>';}).join("");
+  const earned=ACHIEVEMENTS.filter(a=>db.achievements[a.id]).length;
+  const badges=ACHIEVEMENTS.slice(0,4).map(a=>'<div class="badge-card '+(db.achievements[a.id]?'earned':'')+'"><b><span class="badge-mark">'+(db.achievements[a.id]?'🏅':'◇')+'</span>'+a.name+'</b><span>'+a.desc+'</span></div>').join("");
+  return '<section class="hero"><div class="eyebrow" style="color:#e3c68f">TODAY’S STUDY</div><h1>古文を、根拠から<br>読める力に。</h1><p>復習で知識を固め、章を進めて最後の総合試験を目指そう。</p><div class="hero-line"><div class="hero-count"><strong>'+due+'</strong>問が復習どき<br><span style="font-size:10px;color:#aeb8bd">未学習 '+newCount+'問 · カード復習 '+dueC+'枚</span></div><button class="primary" onclick="startQuiz(12,\'daily\')">今日の12問 →</button></div></section>'+
   '<div class="stat-grid"><div class="stat"><div class="num">'+db.streak+'</div><div class="lbl">連続学習日数</div></div><div class="stat"><div class="num">'+db.xp+'</div><div class="lbl">獲得ポイント</div></div><div class="stat"><div class="num">'+mastered+'</div><div class="lbl">安定した問題</div></div></div>'+
-  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\'daily\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\'weak\')"><strong>苦手を集中攻略</strong><span>過去の誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習間隔を調整</span></button><button class="action-card" onclick="goTab(\'notes\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
-  '<h2>学習の進み具合</h2><div class="panel"><div class="panel-head"><h3>分野別の演習着手</h3><span class="pill">全'+QUESTIONS.length+'問</span></div><div class="topic-list">'+rows+'</div><p class="tiny" style="margin:12px 0 0">問題数は分野ごとの収録数。未着手の分野を見つけて、学習の偏りを防ぐ。</p></div>'+
-  '<div class="panel"><div class="panel-head"><h3>今日の学習手順</h3><span class="pill">目安15分</span></div><div class="list-line"><span>① 復習どきの問題を解く</span><b>5分</b></div><div class="list-line"><span>② 新しい問題で判断を試す</span><b>7分</b></div><div class="list-line"><span>③ 間違いの原因を一つ選ぶ</span><b>3分</b></div><p class="tiny" style="margin:10px 0 0">「正解したか」だけでなく、接続・意味・文脈・敬意方向のどこで迷ったかを残す。</p></div>'+
-  '<div class="footer-note">このアプリの問題は、確認済み復習ノートの内容に沿って新規作成した演習です。未確認範囲の知識は収録していません。</div>';
+  '<div class="rank-panel"><div><div class="eyebrow" style="color:#e4c58b">CURRENT RANK</div><div class="rank-name">'+rank.name+'</div><div class="rank-sub">章クリア '+cleared+'/'+QUEST_STAGES.length+' · 実績 '+earned+'/'+ACHIEVEMENTS.length+'</div></div><div class="rank-xp"><strong>'+db.xp+' XP</strong>'+(rank.remaining?'次のランクまで '+rank.remaining+' XP':'最高ランク到達')+'</div></div>'+
+  '<div class="quest-head"><h2>古文攻略クエスト</h2><span>8問・正答率75%以上で章クリア</span></div><p class="stage-desc">一章ずつ進めよう。各章は何度でも挑戦でき、通常演習はいつでも全分野から選べる。</p>'+questStageHTML()+
+  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\'daily\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\'weak\')"><strong>苦手を集中攻略</strong><span>誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習</span></button><button class="action-card" onclick="goTab(\'notes\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
+  '<h2>冒険の記録</h2><div class="panel"><div class="panel-head"><h3>分野別の演習着手</h3><span class="pill">全'+QUESTIONS.length+'問</span></div><div class="topic-list">'+rows+'</div><p class="tiny" style="margin:12px 0 0">各分野に新しい問題を追加。未着手の分野を見つけて進めよう。</p></div>'+
+  '<div class="panel"><div class="panel-head"><h3>実績バッジ</h3><span class="pill">'+earned+'/'+ACHIEVEMENTS.length+' 獲得</span></div><div class="badge-grid">'+badges+'</div><p class="tiny" style="margin:10px 0 0">続けるほど新しい実績が解放される。</p></div>'+
+  '<div class="footer-note">教材ノートで確認できた事項を中心に、同じ知識を違う文脈で判断する新作問題を追加。未確認の教材範囲を既知の内容として扱っていません。</div>';
 }
 function startQuiz(count,mode,topic,ids){
   const items=chooseQuestions(mode,count,topic,ids);
   if(!items.length){alert("この条件の問題はありません。別の分野を選んでください。");return;}
   markStudyDay();
-  quiz={items:items,idx:0,answered:false,selected:-1,missed:[],causes:{},correct:0,mode:mode||"daily"};
+  quiz={items:items,idx:0,answered:false,selected:-1,missed:[],causes:{},correct:0,mode:mode||"daily",stageId:null,combo:0,bestCombo:0,xpEarned:0,stageProcessed:false};
   currentTab="practice";render();
 }
 function practiceHTML(){
@@ -399,10 +571,11 @@ function answerQuestion(i){
   if(!quiz||quiz.answered)return;
   const q=quiz.items[quiz.idx], old=qState(q.id), correct=i===q.a, now=Date.now();
   const st=Object.assign({},old);st.attempts++;st.last=now;
-  if(correct){st.correct++;st.streak++;const intervals=[1,3,7,14,30];st.interval=intervals[Math.min(st.streak-1,4)];st.due=plusDays(now,st.interval);db.xp+=15;quiz.correct++;}
-  else{st.lapses++;st.streak=0;st.interval=1;st.due=plusDays(now,1);quiz.missed.push(q.id);}
+  if(correct){st.correct++;st.streak++;const intervals=[1,3,7,14,30];st.interval=intervals[Math.min(st.streak-1,4)];st.due=plusDays(now,st.interval);quiz.correct++;quiz.combo=(quiz.combo||0)+1;quiz.bestCombo=Math.max(quiz.bestCombo||0,quiz.combo);const bonus=quiz.combo%3===0?5:0;db.xp+=15+bonus;quiz.xpEarned=(quiz.xpEarned||0)+15+bonus;db.bestCombo=Math.max(db.bestCombo||0,quiz.bestCombo);}
+  else{st.lapses++;st.streak=0;st.interval=1;st.due=plusDays(now,1);quiz.missed.push(q.id);quiz.combo=0;}
   db.questions[q.id]=st;
   db.logs.push({at:now,id:q.id,topic:q.topic,ok:correct,cause:""});
+  checkAchievements();
   if(db.logs.length>1600)db.logs=db.logs.slice(-1600);
   quiz.answered=true;quiz.selected=i;saveDB();render();
 }
@@ -420,7 +593,24 @@ function nextQuestion(){quiz.idx++;quiz.answered=false;quiz.selected=-1;render()
 function quitQuiz(){if(confirm("ここまでの回答は保存されています。演習を終了しますか？")){quiz=null;currentTab="home";render();}}
 function quizFinishHTML(){
   const n=quiz.items.length, pct=Math.round(quiz.correct/n*100), missed=uniqueById(quiz.missed.map(id=>QUESTIONS.find(q=>q.id===id)).filter(Boolean));
-  return '<div class="panel finish"><div class="eyebrow">SESSION COMPLETE</div><div class="big">✦</div><h2>今日の演習が完了</h2><p>'+n+'問中 '+quiz.correct+'問正解 · 正答率 '+pct+'%</p><div class="stat-grid"><div class="stat"><div class="num">'+quiz.correct+'</div><div class="lbl">正解</div></div><div class="stat"><div class="num">'+missed.length+'</div><div class="lbl">要復習</div></div><div class="stat"><div class="num">+'+(quiz.correct*15)+'</div><div class="lbl">ポイント</div></div></div><p>'+(missed.length?'間違えた問題は翌日の復習に登録しました。今のうちにもう一度解き直すこともできます。':'全問正解。次は少し日を空けて、忘れていないか確認しよう。')+'</p>'+(missed.length?'<button class="primary" style="width:100%;margin-bottom:9px" onclick="retryMissed()">間違えた '+missed.length+' 問をもう一度解く</button>':'')+'<button class="secondary" style="width:100%" onclick="closeQuiz()">ホームに戻る</button></div>';
+  let stageMessage="",stageReward=0,passed=pct>=75;
+  if(!quiz.stageProcessed&&(quiz.mode==="quest"||quiz.mode==="boss")){
+    if(passed){
+      if(quiz.mode==="quest"&&!db.questClears[quiz.stageId]){db.questClears[quiz.stageId]=true;stageReward=60;db.xp+=stageReward;}
+      if(quiz.mode==="boss"&&!db.finalBossClear){db.finalBossClear=true;stageReward=120;db.xp+=stageReward;}
+    }
+    quiz.stageProcessed=true;
+    if(quiz.correct===n)awardAchievement("perfect");
+    checkAchievements();saveDB();
+  }else if(quiz.correct===n){awardAchievement("perfect");checkAchievements();}
+  if(quiz.mode==="quest"){
+    const st=QUEST_STAGES.find(s=>s.id===quiz.stageId);
+    stageMessage='<div class="quest-reward"><b>'+(passed?'章クリア！ 次の章が解放された。':'あと少し。再挑戦して章を突破しよう。')+'</b><br>'+esc(st?st.name:'')+' · 合格ライン '+Math.ceil(n*.75)+'/'+n+'問<br>'+(passed?'クリア報酬 +'+stageReward+' XP':'今回は '+quiz.correct+'/'+n+'問。ポイントは正解数に応じて獲得。')+'</div>';
+  }else if(quiz.mode==="boss"){
+    stageMessage='<div class="quest-reward"><b>'+(passed?'最終ボス撃破！ 古文攻略マスターへの道を進んだ。':'最終試験は未突破。弱点を復習して再挑戦しよう。')+'</b><br>'+(passed?'総合試験クリア報酬 +'+stageReward+' XP':'合格ライン '+Math.ceil(n*.75)+'/'+n+'問')+'</div>';
+  }
+  const rank=rankInfo();
+  return '<div class="panel finish"><div class="eyebrow">SESSION COMPLETE</div><div class="big">'+(passed&&quiz.stageId?'★':'✦')+'</div><h2>'+(quiz.mode==="boss"?(passed?'大ボス撃破！':'最終試験終了'):quiz.mode==="quest"?(passed?'章クリア！':'章の再挑戦へ'):'今日の演習が完了')+'</h2><p>'+n+'問中 '+quiz.correct+'問正解 · 正答率 '+pct+'%</p>'+stageMessage+'<div class="stat-grid"><div class="stat"><div class="num">'+quiz.correct+'</div><div class="lbl">正解</div></div><div class="stat"><div class="num">'+missed.length+'</div><div class="lbl">要復習</div></div><div class="stat"><div class="num">+'+(quiz.xpEarned||quiz.correct*15)+'</div><div class="lbl">獲得XP</div></div></div><p>連続正解の最高記録：'+(quiz.bestCombo||0)+'問 · 現在のランク：'+rank.name+'</p>'+(missed.length?'<button class="primary" style="width:100%;margin-bottom:9px" onclick="retryMissed()">間違えた '+missed.length+' 問をもう一度解く</button>':'')+'<button class="secondary" style="width:100%" onclick="closeQuiz()">ホームに戻る</button></div>';
 }
 function retryMissed(){const ids=quiz.missed.slice();quiz=null;startQuiz(ids.length,"retry",null,ids);}
 function closeQuiz(){quiz=null;currentTab="home";render();}
