@@ -6,7 +6,7 @@ android {
     namespace = "jp.sunsun305.kobunstudy"
     compileSdk = 35
     defaultConfig {
-        applicationId = "jp.sunsun305.kobunstudy"
+        applicationId = "jp.sunsun305.kobunstudy.v110"
         minSdk = 26
         targetSdk = 35
         versionCode = 2
