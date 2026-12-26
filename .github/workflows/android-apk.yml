@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: kobun-android-apk
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -51,6 +55,11 @@ jobs:
           pathlib.Path('/tmp/kobun-app.js').write_text(scripts[0], encoding='utf-8')
           PY
           node --check /tmp/kobun-app.js
+      - name: Restore stable debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: kobun-study-debug-keystore-v1
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
