@@ -431,10 +431,10 @@ function chooseQuestions(mode,count,topic,ids){
   const due=dueQuestions();
   const weak=due.filter(q=>qState(q.id).lapses>0).sort((a,b)=>qState(b.id).lapses-qState(a.id).lapses);
   const unseen=shuffle(QUESTIONS.filter(q=>qState(q.id).attempts===0));
-  let pool=[];
-  if(mode==="weak"){pool=uniqueById(weak.concat(due,unseen));}
-  else{pool=uniqueById(due.concat(unseen,shuffle(QUESTIONS)));}
-  return interleaveByTopic(pool).slice(0,count);
+  const priority=mode==="weak"?uniqueById(weak.concat(due)):due;
+  const priorityIds=new Set(priority.map(q=>q.id));
+  const remaining=uniqueById(unseen.concat(shuffle(QUESTIONS).filter(q=>!priorityIds.has(q.id))));
+  return interleaveByTopic(priority).concat(interleaveByTopic(remaining)).slice(0,count);
 }
 let currentTab="home", quiz=null, cardRun=null, pickedTopic="";
 const NAV=[["home","⌂","ホーム"],["practice","✓","演習"],["cards","▤","カード"],["notes","▣","要点"],["records","◷","記録"]];
@@ -470,9 +470,9 @@ function topicAccuracy(topic){
 }
 
 function rankInfo(){
-  const ranks=[{xp:0,name:"古文の旅人",next:160},{xp:160,name:"語彙の探究者",next:420},{xp:420,name:"識別の修行者",next:800},{xp:800,name:"敬意の読解者",next:1250},{xp:1250,name:"古文の達人",next:1800},{xp:1800,name:"古文攻略マスター",next:999999}];
+  const ranks=[{xp:0,name:"古文の旅人",next:160},{xp:160,name:"語彙の探究者",next:420},{xp:420,name:"識別の修行者",next:800},{xp:800,name:"敬意の読解者",next:1250},{xp:1250,name:"古文の達人",next:1800},{xp:1800,name:"古文攻略マスター",next:null}];
   let current=ranks[0];for(const r of ranks){if(db.xp>=r.xp)current=r;}
-  return {name:current.name,next:current.next,remaining:Math.max(0,current.next-db.xp)};
+  return {name:current.name,next:current.next,remaining:current.next===null?0:Math.max(0,current.next-db.xp)};
 }
 function stageUnlocked(index){return index===0 || !!db.questClears[QUEST_STAGES[index-1].id];}
 function allStagesCleared(){return QUEST_STAGES.every(s=>!!db.questClears[s.id]);}
@@ -529,7 +529,7 @@ function homeHTML(){
   '<div class="stat-grid"><div class="stat"><div class="num">'+db.streak+'</div><div class="lbl">連続学習日数</div></div><div class="stat"><div class="num">'+db.xp+'</div><div class="lbl">獲得ポイント</div></div><div class="stat"><div class="num">'+mastered+'</div><div class="lbl">間隔を空けて3回正解</div></div></div>'+
   '<div class="rank-panel"><div><div class="eyebrow" style="color:#e4c58b">CURRENT RANK</div><div class="rank-name">'+rank.name+'</div><div class="rank-sub">章クリア '+cleared+'/'+QUEST_STAGES.length+' · 実績 '+earned+'/'+ACHIEVEMENTS.length+'</div></div><div class="rank-xp"><strong>'+db.xp+' XP</strong>'+(rank.remaining?'次のランクまで '+rank.remaining+' XP':'最高ランク到達')+'</div></div>'+
   '<div class="quest-head"><h2>古文攻略クエスト</h2><span>8問・正答率75%以上で章クリア</span></div><p class="stage-desc">一章ずつ進めよう。各章は何度でも挑戦でき、通常演習はいつでも全分野から選べる。</p>'+questStageHTML()+
-  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\'daily\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\'weak\')"><strong>苦手を集中攻略</strong><span>誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習</span></button><button class="action-card" onclick="goTab(\'notes\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
+  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\'daily\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\'weak\')"><strong>苦手を集中攻略</strong><span>復習日を迎えた誤答を優先して定着確認</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習</span></button><button class="action-card" onclick="goTab(\'notes\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
   '<h2>冒険の記録</h2><div class="panel"><div class="panel-head"><h3>分野別の演習着手</h3><span class="pill">全'+QUESTIONS.length+'問</span></div><div class="topic-list">'+rows+'</div><p class="tiny" style="margin:12px 0 0">各分野に新しい問題を追加。未着手の分野を見つけて進めよう。</p></div>'+
   '<div class="panel"><div class="panel-head"><h3>実績バッジ</h3><span class="pill">'+earned+'/'+ACHIEVEMENTS.length+' 獲得</span></div><div class="badge-grid">'+badges+'</div><p class="tiny" style="margin:10px 0 0">続けるほど新しい実績が解放される。</p></div>'+
   '<div class="footer-note">教材ノートで確認できた事項を中心に、同じ知識を違う文脈で判断する新作問題を追加。未確認の教材範囲を既知の内容として扱っていません。</div>';
