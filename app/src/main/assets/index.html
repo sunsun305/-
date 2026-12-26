@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202b36">
+<title>古文攻略</title>
+<style>
+:root{--ink:#202b36;--muted:#65717a;--paper:#f5f2ea;--card:#fffdf8;--line:#e6dfd2;--red:#9b4f3e;--red-soft:#f4e7e1;--gold:#b18b48;--green:#3e725f;--green-soft:#e5efe9;--blue:#536b83;--blue-soft:#e9eef4;--shadow:0 8px 26px rgba(35,43,52,.07)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(15,23,31,.13)}
+.top-inner{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:11px;display:grid;place-items:center;color:#f0d9ab;font-family:serif;font-size:23px}
+.brand-title{font-weight:800;letter-spacing:.08em;font-size:16px}
+.brand-sub{color:#c5cbd0;font-size:10px;letter-spacing:.12em;margin-top:2px}
+.top-date{font-size:11px;color:#d7dce0;text-align:right;line-height:1.6}
+#app{max-width:720px;margin:0 auto;padding:18px 16px 20px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:25px;line-height:1.35;margin-bottom:8px;letter-spacing:.02em}
+h2{font-size:18px;margin:25px 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p{line-height:1.7}
+.sub{color:var(--muted);font-size:13px;line-height:1.65}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em;color:var(--red);text-transform:uppercase}
+.hero{background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"文";position:absolute;right:16px;bottom:-26px;font-family:serif;font-size:126px;color:rgba(255,255,255,.055);pointer-events:none}
+.hero h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;font-size:25px;max-width:80%}
+.hero p{color:#d0d7db;font-size:12px;margin:0;max-width:85%}
+.hero-line{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;position:relative;z-index:1}
+.hero-count{font-size:12px;color:#d9dfe1}
+.hero-count strong{font-size:30px;color:#f2d8a3;margin-right:4px}
+.primary,.secondary,.ghost,.danger{border:0;border-radius:13px;padding:13px 16px;font-weight:800;font-size:13px}
+.primary{background:var(--red);color:#fff;box-shadow:0 5px 14px rgba(155,79,62,.17)}
+.primary:disabled{opacity:.5}
+.secondary{background:var(--ink);color:#fff}
+.ghost{background:#f0ece3;color:var(--ink);border:1px solid var(--line)}
+.danger{background:#f7e9e5;color:#8b3e31}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row>*{flex:1;min-width:115px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 11px}
+.stat .num{font-size:23px;font-weight:850;letter-spacing:-.03em}
+.stat .lbl{font-size:10px;color:var(--muted);margin-top:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 12px rgba(37,39,40,.025)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.panel-head h3{margin:0}
+.pill{font-size:10px;border-radius:99px;padding:5px 9px;background:#f0ece3;color:var(--muted);font-weight:700}
+.topic-list{display:grid;gap:8px}
+.topic-row{display:flex;gap:10px;align-items:center}
+.topic-name{font-size:12px;font-weight:700;width:105px;flex-shrink:0}
+.bar{height:7px;background:#eee9df;border-radius:99px;overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:var(--red);border-radius:99px}
+.topic-meta{font-size:10px;color:var(--muted);width:35px;text-align:right}
+.mini-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.action-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:94px;color:var(--ink)}
+.action-card strong{display:block;font-size:14px;margin-bottom:5px}
+.action-card span{font-size:11px;color:var(--muted);line-height:1.5}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:rgba(255,253,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav-inner{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav button{border:0;background:transparent;color:#7a817f;font-size:10px;padding:7px 3px;border-radius:12px;font-weight:700}
+.nav button .ico{display:block;font-size:18px;margin-bottom:3px}
+.nav button.active{color:var(--red);background:var(--red-soft)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.section-title h1{font-size:22px;margin:0}
+.section-title .sub{font-size:11px}
+.progress-track{height:6px;background:#e9e3d9;border-radius:20px;overflow:hidden}
+.progress-track i{display:block;background:var(--gold);height:100%;border-radius:20px}
+.question-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.q-count{font-size:11px;color:var(--muted);font-weight:700}
+.q-type{font-size:10px;padding:5px 9px;border-radius:99px;background:var(--blue-soft);color:var(--blue);font-weight:800}
+.q-text{font-size:19px;line-height:1.65;font-weight:750;margin:0 0 17px}
+.q-hint{font-size:11px;color:var(--muted);margin:-8px 0 15px}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:13px;background:#fffefa;color:var(--ink);font-size:13px;line-height:1.5}
+.option .letter{width:23px;height:23px;display:grid;place-items:center;background:#f0ece3;color:#615b50;border-radius:7px;font-size:11px;font-weight:850;flex-shrink:0}
+.option:disabled{opacity:1}
+.option.correct{border-color:#8eb49f;background:var(--green-soft)}
+.option.correct .letter{background:var(--green);color:#fff}
+.option.wrong{border-color:#d7a59a;background:var(--red-soft)}
+.option.wrong .letter{background:var(--red);color:#fff}
+.answer-box{margin-top:13px;border-radius:15px;padding:14px;background:#f0ece3}
+.answer-box.good{background:var(--green-soft)}
+.answer-box.bad{background:var(--red-soft)}
+.answer-title{font-weight:900;font-size:14px;margin-bottom:6px}
+.answer-box p{font-size:12px;margin:0 0 8px;line-height:1.7}
+.answer-label{font-size:10px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin:8px 0 3px}
+.cause-list{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 12px}
+.cause{border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:7px 10px;font-size:10px;color:var(--muted);font-weight:750}
+.cause.selected{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.feedback-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.feedback-actions button{flex:1}
+.audio-btn{border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:7px 10px;font-size:11px;color:var(--muted);font-weight:700}
+.finish{text-align:center;padding:28px 18px}
+.finish .big{font-size:42px;margin:4px 0 8px}
+.finish h2{margin:8px 0;font-size:22px}
+.finish p{color:var(--muted);font-size:13px}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:750;color:var(--muted)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card-stage{min-height:250px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ink);color:white;border-radius:21px;padding:24px;position:relative;overflow:hidden}
+.card-stage:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.16);border-radius:14px;pointer-events:none}
+.card-stage .card-small{font-size:10px;color:#d4c7ab;letter-spacing:.15em;margin-bottom:18px;font-weight:800}
+.card-stage .card-word{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;font-size:23px;line-height:1.65;position:relative}
+.card-stage .card-back{color:#f3dfb8;font-size:16px;line-height:1.8;margin-top:18px;position:relative}
+.rating-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rating-row button{border-radius:13px;border:1px solid var(--line);padding:12px 5px;background:var(--card);font-size:12px;font-weight:850}
+.rating-row button:first-child{color:var(--green)}
+.rating-row button:nth-child(2){color:#92713a}
+.rating-row button:nth-child(3){color:var(--red)}
+.note-list{display:grid;gap:9px}
+details.note{border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}
+details.note summary{list-style:none;cursor:pointer;padding:15px 14px;font-size:13px;font-weight:850;display:flex;align-items:center;justify-content:space-between}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary:after{content:"＋";color:var(--red);font-size:16px}
+details.note[open] summary:after{content:"−"}
+.note-body{padding:0 14px 15px;font-size:12px;line-height:1.8;color:#404b53}
+.note-body p{font-size:12px;margin:4px 0 10px}
+.note-body ul{padding-left:19px;margin:7px 0}
+.note-body li{margin:4px 0}
+.note-table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
+.note-table th,.note-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.note-table th{background:#f0ece3;font-weight:850}
+.callout{background:#f4eee0;border-left:3px solid var(--gold);padding:10px 11px;border-radius:0 9px 9px 0;margin:9px 0}
+.muted{color:var(--muted)}
+.empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:13px}
+.record-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.record-card{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:14px}
+.record-card strong{font-size:24px;display:block}
+.record-card span{font-size:11px;color:var(--muted)}
+.list-line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.list-line:last-child{border-bottom:0}
+.tiny{font-size:10px;color:var(--muted)}
+.footer-note{font-size:10px;color:#8a8f8e;line-height:1.6;margin:18px 4px}
+@media(min-width:600px){#app{padding:24px 24px}.hero{padding:28px 26px}.q-text{font-size:21px}.question-card{padding:22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand"><div class="brand-mark">古</div><div><div class="brand-title">古文攻略</div><div class="brand-sub">READ · RECALL · MASTER</div></div></div>
+    <div class="top-date" id="today-label"></div>
+  </div>
+</header>
+<main id="app"></main>
+<nav class="nav"><div class="nav-inner" id="nav"></div></nav>
+
+<script>
+"use strict";
+
+const TOPICS = [
+  {id:"nari",name:"なりの識別",short:"なり"},
+  {id:"ni",name:"にの識別",short:"に"},
+  {id:"ruru",name:"る・らる",short:"る・らる"},
+  {id:"keigo",name:"敬語の基本",short:"敬語"},
+  {id:"usage",name:"敬語の用法",short:"用法"},
+  {id:"dani",name:"だに〜まいて",short:"だに"},
+  {id:"vocab",name:"重要単語",short:"単語"}
+];
+
+const QUESTIONS = [
+{id:"na01",topic:"nari",q:"「これは夢なり。」の「なり」はどの用法？",opts:["断定の助動詞","伝聞・推定の助動詞","形容動詞ナリ活用の語尾","動詞「なる」の連用形"],a:0,why:"「夢」は体言。「これは夢である」と置き換えられるので断定の助動詞。",basis:"体言＋なり。まず「〜である」を入れて文が成立するか確認する。",tag:"接続"},
+{id:"na02",topic:"nari",q:"「遠くに鐘の音すなり。」の「なり」の解釈は？",opts:["断定「〜である」","伝聞・推定「〜ようだ」","形容動詞「静かだ」","動詞「なる」"],a:1,why:"鐘の音を耳で捉え、「音がするようだ」と判断している。音・声・人づての情報は伝聞・推定を考える手がかり。",basis:"終止形接続（ラ変型は連体形）を確認したあと、音を情報源とする文脈で確定する。",tag:"文脈"},
+{id:"na03",topic:"nari",q:"「庭、静かなり。」の「なり」は？",opts:["断定の助動詞","伝聞・推定の助動詞","形容動詞ナリ活用の語尾","動詞「なる」"],a:2,why:"「静かなり」全体で形容動詞。「たいへん静かだ」と言える。",basis:"形容動詞の語幹「静か」＋ナリ活用の語尾。",tag:"意味"},
+{id:"na04",topic:"nari",q:"「昔の人、出家して尼となりぬ。」の「なり」は？",opts:["断定の助動詞","伝聞・推定の助動詞","形容動詞の語尾","動詞「なる」の連用形"],a:3,why:"「尼になる」という変化を表す動詞「なる」。後ろの「ぬ」は完了の助動詞。",basis:"「〜になる」と置き換えられるか、後続語と一緒に確認する。",tag:"意味"},
+{id:"na05",topic:"nari",q:"伝聞・推定の助動詞「なり」の基本の接続は？",opts:["未然形","連用形","終止形（ラ変型は連体形）","体言のみ"],a:2,why:"伝聞・推定の「なり」は終止形に接続する。ただしラ変型には連体形接続。",basis:"断定の「なり」（体言・連体形）との違いを接続で絞る。",tag:"接続"},
+{id:"na06",topic:"nari",q:"「人の来るなり」と聞こゆ。解釈を決めるときの重要な手がかりは？",opts:["「来る」が体言だから","「聞こゆ」が情報の入り方を示すこと","「なり」は常に断定だから","「人」が主語だから"],a:1,why:"「来るなり」の形だけでは候補が重なり得る。ここでは「聞こゆ」が、聞いた情報として受け取ったことを示す。",basis:"接続だけで決めず、情報源・視点・前後の文脈まで確認する。",tag:"文脈"},
+
+{id:"ni01",topic:"ni",q:"「花咲きにけり。」の「に」は？",opts:["完了「ぬ」の連用形","断定「なり」の連用形","格助詞","接続助詞"],a:0,why:"「咲き」は動詞の連用形。「に＋けり」は完了の助動詞「ぬ」の連用形＋過去・詠嘆の「けり」。",basis:"動詞連用形＋に＋けり／き等の並びを確認する。",tag:"接続"},
+{id:"ni02",topic:"ni",q:"「その人、都の人にてあり。」の「に」は？",opts:["格助詞","断定「なり」の連用形","接続助詞","副詞の一部"],a:1,why:"「都の人であって」と「である」の意味を含む。断定の助動詞「なり」の連用形。",basis:"「〜である」を補って「にてあり」が自然につながるか確認する。",tag:"意味"},
+{id:"ni03",topic:"ni",q:"「京に住む。」の「に」は？",opts:["完了「ぬ」の連用形","形容動詞の連用形","格助詞","接続助詞"],a:2,why:"「京」は住む場所を示す名詞で、「に」は場所と述語「住む」の関係を示す格助詞。",basis:"名詞と述語の場所・時間・対象・手段などの関係を見る。",tag:"意味"},
+{id:"ni04",topic:"ni",q:"「門を出づるに、雨降りぬ。」の「に」は？",opts:["格助詞","断定「なり」の連用形","接続助詞","副詞の一部"],a:2,why:"前の節「門を出づる」と後の節「雨降りぬ」をつなぐ。「門を出たところで」と解釈できる。",basis:"連体形に続き、前後の節の関係を表す接続助詞。",tag:"接続"},
+{id:"ni05",topic:"ni",q:"「静かに語る。」の「に」は？",opts:["形容動詞ナリ活用の連用形","格助詞","完了「ぬ」の連用形","副詞の一部"],a:0,why:"「静かなり」の連用形が「静かに」。形容動詞の語幹に続く活用語尾。",basis:"「静かなり」という形容動詞の活用を確認する。",tag:"意味"},
+{id:"ni06",topic:"ni",q:"「すでに夜明けぬ。」の「に」はどう扱う？",opts:["格助詞として独立させる","完了「ぬ」の連用形とする","副詞「すでに」の一部として捉える","接続助詞とする"],a:2,why:"「すでに」全体で「もう」という副詞。語末の「に」だけを切り離さない。",basis:"最初に、識別対象の文字が副詞そのものの一部でないか確認する。",tag:"文脈"},
+{id:"ni07",topic:"ni",q:"「泣きに泣く。」の「に」は、ノートで例外として扱った何の用法？",opts:["場所を示す格助詞","動作を重ねて強調する強意の「に」","断定の「に」","副詞の一部"],a:1,why:"「連用形＋に＋同じ動作」の反復で、動作を強調する型。",basis:"同じ動作が繰り返されているかを見る。",tag:"文脈"},
+{id:"ni08",topic:"ni",q:"「に」を識別するとき、最初に行うべき確認は？",opts:["必ず格助詞と訳す","副詞の一部など、そもそも独立した「に」かを確認する","現代語訳だけで決める","後ろの名詞だけを見る"],a:1,why:"「すでに」「つひに」「げに」などは全体で副詞。語末の「に」だけを独立させない。",basis:"対象語を正しく切り出してから、直前・直後の形へ進む。",tag:"接続"},
+{id:"ni09",topic:"ni",q:"接続助詞「に」の意味として、ノートに整理した訳し方はどれ？",opts:["〜だけれども、必ず逆接","〜すると／〜したところ／〜ので／〜のに","〜である、だけ","〜できる"],a:1,why:"連体形に接続し、前後の節の関係に応じて「〜すると」「〜したところ」「〜ので」「〜のに」などと訳す。",basis:"訳は一つに固定せず、前後の節の関係で決める。",tag:"意味"},
+
+{id:"ru01",topic:"ruru",q:"四段・ナ変・ラ変動詞の未然形に付くのは？",opts:["る","らる","す","しむ"],a:0,why:"四段・ナ変・ラ変には「る」、それ以外の動詞には「らる」が未然形に付く。",basis:"意味を判定する前に、動詞の活用種類と接続を確認する。",tag:"接続"},
+{id:"ru02",topic:"ruru",q:"「人に笑はる。」の「る」の意味は？",opts:["尊敬","自発","可能","受身"],a:3,why:"「人に」が動作主。「笑う」という動作を受ける側が主語となるため受身。",basis:"誰が笑ったか、誰がその動作を受けたかを分ける。",tag:"文脈"},
+{id:"ru03",topic:"ruru",q:"「帝は臣を召さる。」の「る」の意味は？",opts:["受身","尊敬","可能","自発"],a:1,why:"主語「帝」が動作主であり、その動作を高めているので尊敬。",basis:"主語が高位の人物か、その人物を高める文脈かを確かめる。",tag:"文脈"},
+{id:"ru04",topic:"ruru",q:"「昔のこと思ひ出でらる。」の「らる」は？",opts:["受身","尊敬","可能","自発"],a:3,why:"昔のことが意志によらず自然に思い出される。心理・記憶が自然に生じる場合は自発を考える。",basis:"意志的に思い出す動作か、自然に浮かぶ現象かを区別する。",tag:"意味"},
+{id:"ru05",topic:"ruru",q:"「この字はえ書かれず。」の「る」の意味は？",opts:["受身","尊敬","可能","自発"],a:2,why:"「え〜ず」は「〜できない」。構文全体で可能の意味を表す。",basis:"打消だけで即断せず、「え〜ず」のまとまりと文意を見る。",tag:"接続"},
+{id:"ru06",topic:"ruru",q:"「る・らる」の意味を選ぶとき、可能の強い手がかりになる形は？",opts:["いと〜","え〜ず","〜にけり","〜だに"],a:1,why:"「え〜ず」は「〜できない」という可能の意味を示す代表的な型。",basis:"後ろの打消だけでなく、え＋動詞＋ずの構文全体を確認する。",tag:"接続"},
+{id:"ru07",topic:"ruru",q:"「る・らる」の4つの意味の組合せとして正しいものは？",opts:["尊敬・謙譲・丁寧・断定","受身・尊敬・可能・自発","完了・過去・推量・意志","原因・理由・条件・逆接"],a:1,why:"「る・らる」は同じ形で受身・尊敬・可能・自発の4つを表す。",basis:"意味は形だけで決めず、主語・動作主・打消・心理動詞などを比べる。",tag:"意味"},
+{id:"ru08",topic:"ruru",q:"「る・らる」の意味を最終決定するとき、受身と尊敬の区別で最も重要なのは？",opts:["文の長さ","主語と動作主の関係","句読点の位置","活用表の順番だけ"],a:1,why:"受身は動作を受ける側が主語、尊敬は高位の人物が動作主となり、その人物を高める。",basis:"主語・動作主・動作の向きを図にする。",tag:"文脈"},
+
+{id:"ke01",topic:"keigo",q:"尊敬語が高める対象は基本的に誰？",opts:["動作をする人（主語）","動作の受け手だけ","聞き手だけ","語り手"],a:0,why:"尊敬語は動作をする人、つまり主語を高める。",basis:"主語Sと客体O/Cを先に補う。",tag:"敬意方向"},
+{id:"ke02",topic:"keigo",q:"謙譲語が高める対象は基本的に誰？",opts:["動作をする人（主語）","動作の向かう先・相手","必ず聞き手","作者"],a:1,why:"謙譲語は低位の人物が高位の相手へ行う動作で、動作の向かう先・相手を高める。",basis:"主語と動作の相手を分けて、敬意の対象を決める。",tag:"敬意方向"},
+{id:"ke03",topic:"keigo",q:"丁寧語が丁寧さを向ける相手は？",opts:["動作主","動作の対象","聞き手","必ず帝"],a:2,why:"丁寧語は聞き手に対する丁寧さを表す。丁寧語だけでは主語を決められない。",basis:"尊敬・謙譲・丁寧を「偉い人に使う言葉」と一括りにしない。",tag:"敬意方向"},
+{id:"ke04",topic:"keigo",q:"地の文にある敬語の敬意の出発点として考えるのは？",opts:["発言中の聞き手","語り手・作者側","必ず主人公","動作の対象"],a:1,why:"地の文では語り手・作者側から誰を高めているかを考える。",basis:"地の文と会話文で敬意の出発点を切り替える。",tag:"敬意方向"},
+{id:"ke05",topic:"keigo",q:"会話文にある敬語の敬意の出発点として考えるのは？",opts:["作品の作者だけ","会話を聞いている読者","その発言をしている話し手","直前の主語"],a:2,why:"会話文では発言している話し手の視点が基準。話者と聞き手を入れ替えない。",basis:"まず話者と聞き手を確定する。",tag:"敬意方向"},
+{id:"ke06",topic:"keigo",q:"敬語を含む文を読むとき、最初に整理するべきなのは？",opts:["敬語の種類を先に暗記で決める","主語（S）と客体・相手（O/C）","現代語訳だけ","登場人物の身分だけ"],a:1,why:"先に誰の動作か、誰に向かう動作かを補い、そのあと敬意の方向・敬語の種類を確定する。",basis:"教材ノートの順序は、S/O/C→敬意対象→敬語分類→視点と文脈。",tag:"文脈"},
+{id:"ke07",topic:"keigo",q:"一文中に高位の主語と高位の客体がいる場合、どう考える？",opts:["尊敬語だけに限定する","謙譲語だけに限定する","尊敬語と謙譲語が共存する可能性を考え、語ごとに対象を分ける","敬語が誤用だと決める"],a:2,why:"高位の主語と高位の客体が同時に登場する場合、尊敬語と謙譲語が一文中に共存することがある。",basis:"一つの敬語だけで文全体を説明せず、どの語が誰を高めるかを分ける。",tag:"敬意方向"},
+
+{id:"us01",topic:"usage",q:"「扇を給ふ。」の「給ふ」は本動詞・補助動詞のどちら？",opts:["本動詞","補助動詞","助詞","助動詞"],a:0,why:"「給ふ」自体が「与える・くださる」などの中心動作を表すため本動詞。",basis:"その語を除くと中心動作が失われるかを見る。",tag:"文脈"},
+{id:"us02",topic:"usage",q:"「扇を広げ給ふ。」の「給ふ」は？",opts:["本動詞","補助動詞","格助詞","接続助詞"],a:1,why:"中心動作は「広げる」。「給ふ」はその動作に敬意を添える補助動詞。",basis:"直前の動詞だけで中心動作が成立するなら、後ろの敬語語は補助動詞の可能性が高い。",tag:"意味"},
+{id:"us03",topic:"usage",q:"尊敬の「たまふ」と謙譲の「たまふ」の活用の組合せは？",opts:["尊敬＝四段、謙譲＝下二段","尊敬＝下二段、謙譲＝四段","どちらも上一段","どちらもサ変"],a:0,why:"尊敬の「たまふ」は四段活用、謙譲の「たまふ」は下二段活用。",basis:"「たまふる」「たまふれ」など下二段に特徴的な形が判別の手がかり。",tag:"接続"},
+{id:"us04",topic:"usage",q:"「たまへば」の解釈が一つに決まらない理由は？",opts:["表記が誤っているから","四段の已然形＋ばと下二段の未然形＋ばが同形だから","「ば」は常に仮定だから","「たまふ」は活用しないから"],a:1,why:"尊敬四段なら已然形「たまへ」＋ばで「〜すると／ので」。謙譲下二段なら未然形「たまへ」＋ばで「もし〜なら」。",basis:"形だけで断定せず、ばの意味と文脈を照合する。",tag:"接続"},
+{id:"us05",topic:"usage",q:"「奉る」の本動詞としての基本的な意味は？",opts:["申し上げるだけ","差し上げる（謙譲）","必ず召し上がる","聞こえる"],a:1,why:"本動詞の基本は謙譲「差し上げる」。ただし高位の人物が衣食乗の動作をする場合には尊敬用法もある。",basis:"主語・客体の身分と、衣食乗の動作かを確認する。",tag:"文脈"},
+{id:"us06",topic:"usage",q:"「参る」が高位の人物の動作を表し、衣食乗に関わる場合にあり得るのは？",opts:["尊敬「召し上がる／お乗りになる」","必ず謙譲「参上する」","丁寧語だけ","打消"],a:0,why:"「参る」は基本的に謙譲「参上する」だが、高位の人物の衣食乗の動作なら尊敬用法がある。",basis:"語だけで固定せず、主語の身分と動作の種類を見る。",tag:"文脈"},
+{id:"us07",topic:"usage",q:"「聞こゆ」の意味を決めるとき、確認すべき文脈の組合せは？",opts:["音が届く／評判になる／高位の相手に申し上げる","過去／完了／推量","受身／可能／自発","場所／時間／手段"],a:0,why:"音・声が耳に届く、世間の評判になる、高位の相手に言葉を伝える（謙譲）の3方向を文脈で分ける。",basis:"語の意味→本動詞／補助動詞→敬語の種類→敬意の対象の順に確認。",tag:"文脈"},
+{id:"us08",topic:"usage",q:"「侍り・候ふ」の意味を判断するときのポイントは？",opts:["必ず尊敬語","存在・仕える動作を表す本動詞か、丁寧さを添える補助動詞か","常に過去","語尾だけで意味が決まる"],a:1,why:"「あります／おります」「お仕え申し上げる」などの本動詞用法と、丁寧さを添える補助動詞用法がある。",basis:"中心動作を担うか、直前の動作に丁寧さを加えるかを見る。",tag:"意味"},
+{id:"us09",topic:"usage",q:"本動詞と補助動詞を区別する最も基本的な方法は？",opts:["文の最後にあるかを見る","その語を除いても前の動詞だけで中心動作が成立するか","漢字かひらがなかを見る","敬語かどうかだけを見る"],a:1,why:"前の動詞だけで動作内容が成立し、後ろの語が敬意・丁寧さなどを加えるなら補助動詞。後ろの語自体が中心動作なら本動詞。",basis:"「後ろにあるから補助」と機械的に決めない。",tag:"意味"},
+
+{id:"da01",topic:"dani",q:"副助詞「だに」の基本の意味は？",opts:["〜だけ","〜でさえ","〜のために","〜しながら"],a:1,why:"Aだに〜の形では、Aを最低限の例・極端な例として示し、「Aでさえ」と捉える。",basis:"「だに」の前後からAを探す。",tag:"意味"},
+{id:"da02",topic:"dani",q:"「Aだに〜。まいてBは〜。」の構文の関係は？",opts:["AとBが反対の意味","Aでさえそうなのだから、ましてBはなおさら","Aのあとに必ず過去が続く","BがAの原因になる"],a:1,why:"Aでさえそうなのだから、程度・当然性がより強いBはなおさら、という比較・強調。",basis:"AとBのどちらが程度の強い側かを前後から比べる。",tag:"文脈"},
+{id:"da03",topic:"dani",q:"教材で「だに〜まいて」と関連づけられていた表現は？",opts:["すら〜いはんや","え〜ず","なり〜けり","ずは〜む"],a:0,why:"「すら〜いはんや」も、AでさえそうなのだからましてBはなおさら、という比較・強調の方向で関連づけられている。",basis:"個々の語だけでなく、AとBの程度の関係を読む。",tag:"意味"},
+
+{id:"vo01",topic:"vocab",q:"古文単語「あく」の、教材ノートで確認した意味は？",opts:["飽きる","満足する","明ける","開ける"],a:1,why:"教材写真で確認できた「あく」は「満足する」。現代語の「あく（飽きる）」に引っ張られない。",basis:"古語は現代語と意味がずれることがある。",tag:"意味"},
+{id:"vo02",topic:"vocab",q:"「ゆかし」の意味として適切なのは？",opts:["つらい","〜したい（知りたい・見たい等）","すばらしい","まったく〜ない"],a:1,why:"「ゆかし」は知りたい・見たい・聞きたいなど、対象への欲求を表す。",basis:"何を知りたい／見たいのかは本文の対象から補う。",tag:"意味"},
+{id:"vo03",topic:"vocab",q:"「めでたし」の意味として、教材ノートにあるのは？",opts:["おめでたい","すばらしい","驚きあきれる","残念だ"],a:1,why:"「めでたし」は「すばらしい」。現代語の「おめでたい」だけに限定しない。",basis:"現代語の語感をそのまま古文に当てはめない。",tag:"意味"},
+{id:"vo04",topic:"vocab",q:"「いみじ」の訳を決めるときに必要なことは？",opts:["常に良い意味にする","常に悪い意味にする","非常に・たいへんを基本に、良否は文脈で決める","必ず程度が少ないと訳す"],a:2,why:"「いみじ」は非常に・たいへん。良い意味か悪い意味かは文脈で判断する。",basis:"多義語・評価語は周囲の出来事や感情と合わせる。",tag:"文脈"},
+{id:"vo05",topic:"vocab",q:"「あやし」の意味として教材ノートに挙がる組合せは？",opts:["不思議だ・奇妙だ／身分が低い・みすぼらしい","すばらしい／優雅だ","満足する／飽きる","たくさん／ますます"],a:0,why:"「あやし」には「不思議だ・奇妙だ」と「身分が低い・みすぼらしい」の用法がある。",basis:"人物・物の状態か、理解しがたい出来事かを文脈で見分ける。",tag:"文脈"},
+{id:"vo06",topic:"vocab",q:"古文の「ぐす」の意味として教材ノートにあるものは？",opts:["悩む／病気になる","連れて行く／連れ添う・結婚する","消える／死ぬ","祈る／我慢する"],a:1,why:"「ぐす（具す）」には「連れて行く」と「連れ添う・結婚する」の意味がある。",basis:"誰を伴うのか、夫婦・縁の場面かを確認する。",tag:"文脈"},
+{id:"vo07",topic:"vocab",q:"古文の「ながむ」の意味として適切な組合せは？",opts:["長く続く／年を取る","物思いにふけりながら眺める／和歌・漢詩を朗詠する","連れて行く／結婚する","満足する／飽きる"],a:1,why:"「ながむ」には、物思いにふけりながら眺める用法と、和歌・漢詩を朗詠する用法がある。",basis:"眺める対象や、声に出して詠む場面かを確認する。",tag:"文脈"},
+{id:"vo08",topic:"vocab",q:"「なやむ」の意味として教材ノートにあるものは？",opts:["病気になる／悩む","優雅だ／優れている","用心する／遠慮する","座る／座っている"],a:0,why:"「なやむ」には「悩む」と「病気になる」の両方がある。",basis:"身体の不調が描かれる場面か、気持ちの葛藤かを確認する。",tag:"文脈"},
+{id:"vo09",topic:"vocab",q:"古文の「失す（うす）」の意味として適切なものは？",opts:["失敗する／間違える","消える・いなくなる／死ぬ","満足する／安心する","祈る／願う"],a:1,why:"「うす（失す）」は「消える・いなくなる」。死の場面では「死ぬ」の意味になる。",basis:"人物が消えたのか、死を表す場面なのかで選ぶ。",tag:"文脈"},
+{id:"vo10",topic:"vocab",q:"「こころもとなし」の意味として教材ノートにあるものは？",opts:["はっきりしない／不安だ・気がかりだ／待ち遠しい","すばらしい／優雅だ","つらい／難しい","たくさん／ますます"],a:0,why:"「こころもとなし」は、はっきりしない・不安だ／気がかりだ・待ち遠しいなどの意味を文脈に応じて取る。",basis:"何が不明なのか、何を待っているのかを補う。",tag:"文脈"},
+{id:"vo11",topic:"vocab",q:"古文の「ふみ」の意味として教材写真で確認できたものは？",opts:["足跡だけ","手紙・書物・学問","罪・罰","道理・理屈"],a:1,why:"「ふみ（文）」には手紙・書物・学問の意味が確認できる。",basis:"文脈に応じて、やりとりする文か、読む本・学問かを判断する。",tag:"文脈"},
+{id:"vo12",topic:"vocab",q:"「院の御おぼえ」のような表現で考える「おぼえ」の意味は？",opts:["記憶力だけ","評判・寵愛","用心・注意","道理"],a:1,why:"「おぼえ」には「評判」と「寵愛」の意味がある。院など高位の人物からの「御おぼえ」は寵愛の文脈を考える。",basis:"誰からの評価・寵愛なのか、人物関係を確認する。",tag:"文脈"},
+{id:"vo13",topic:"vocab",q:"「え〜打消」の意味は？",opts:["必ず〜する","〜できない","〜してしまった","〜である"],a:1,why:"「え〜ず」は「〜できない」を表す。可能の「る・らる」を考えるときにも手がかりとなる。",basis:"え＋動詞＋打消のまとまりで読む。",tag:"意味"},
+{id:"vo14",topic:"vocab",q:"「ありがたし」の意味として教材ノートにあるものは？",opts:["ありがたい気持ちだけ","めったにない／すばらしい","残念だ／難しい","ひどい／まったく"],a:1,why:"「ありがたし」には「めったにない」と「すばらしい」の意味がある。",basis:"何が珍しいのか、何を高く評価しているのかを見る。",tag:"文脈"},
+{id:"vo15",topic:"vocab",q:"「ものす」の意味の取り方として正しいのは？",opts:["常に「ものをする」","いる・ある／する。具体的な動作は文脈で補う","必ず死ぬ","必ず申し上げる"],a:1,why:"「ものす」は「いる・ある」「する」など。何をしているかは文脈から補う。",basis:"動作内容を勝手に作らず、前後の文で確認する。",tag:"文脈"},
+{id:"vo16",topic:"vocab",q:"「をかし」の意味の扱いとして正しいものは？",opts:["必ず滑稽だ","必ず美しい","興味深い・美しい・かわいい・趣深い・滑稽だ等を文脈で選ぶ","必ず悲しい"],a:2,why:"「をかし」は複数の意味を持つ。対象や場面から、興味深い・美しい・かわいい・趣深い・滑稽だ等を選ぶ。",basis:"単語帳の訳を一つに固定せず、対象と場面を確かめる。",tag:"文脈"},
+{id:"vo17",topic:"vocab",q:"古文の「あはれなり」の意味として教材ノートにあるのは？",opts:["感慨深い","騒がしい","難しい","幼い"],a:0,why:"「あはれなり」は「感慨深い」。感動・しみじみとした気持ちを捉える。",basis:"現代語の単純な「かわいそう」だけに限定しない。",tag:"意味"},
+{id:"vo18",topic:"vocab",q:"「おきつ（掟つ）」の意味は？",opts:["決める。死の場面では遺言する","消える・死ぬ","優雅だ","連れて行く"],a:0,why:"「おきつ」は「決める」。死の場面では「遺言する」の意味になる場合がある。",basis:"誰が何を決めたか、場面が死に関わるかを確認する。",tag:"文脈"}
+];
+
+const CARDS = [
+{id:"c01",topic:"nari",front:"「なり」識別の最初の一手は？",back:"形容動詞の語尾か確認し、直前の接続と情報源・文脈で絞る。"},
+{id:"c02",topic:"nari",front:"断定の「なり」の接続は？",back:"体言、または連体形。基本は「〜である」。"},
+{id:"c03",topic:"nari",front:"伝聞・推定の「なり」の接続は？",back:"終止形。ラ変型には連体形。"},
+{id:"c04",topic:"nari",front:"断定／伝聞・推定の最後の決め手は？",back:"情報源・視点。見たのか、聞いたのか、状況から推測したのか。"},
+{id:"c05",topic:"ni",front:"「に」識別の基本6候補は？",back:"完了ぬ／断定なり／格助詞／接続助詞／ナリ活用連用形／副詞の一部。"},
+{id:"c06",topic:"ni",front:"完了「ぬ」の連用形「に」の典型は？",back:"動詞連用形＋に＋けり／き等。"},
+{id:"c07",topic:"ni",front:"接続助詞「に」の主な訳し方は？",back:"〜すると／〜したところ／〜ので／〜のに。前後の節で選ぶ。"},
+{id:"c08",topic:"ni",front:"「すでに」の「に」は？",back:"副詞の一部。独立した「に」として切り離さない。"},
+{id:"c09",topic:"ruru",front:"「る」の基本接続は？",back:"四段・ナ変・ラ変動詞の未然形＋る。"},
+{id:"c10",topic:"ruru",front:"「らる」の基本接続は？",back:"上記以外の動詞の未然形＋らる。"},
+{id:"c11",topic:"ruru",front:"「る・らる」の4つの意味は？",back:"受身・尊敬・可能・自発。主語や文脈で判断する。"},
+{id:"c12",topic:"ruru",front:"可能の強い手がかりになる形は？",back:"「え〜ず」。「〜できない」。構文全体を見る。"},
+{id:"c13",topic:"ruru",front:"自発の判断の中心は？",back:"心理・記憶・感覚などが、意志によらず自然に生じること。"},
+{id:"c14",topic:"keigo",front:"尊敬語が高めるのは？",back:"動作をする人（主語）。"},
+{id:"c15",topic:"keigo",front:"謙譲語が高めるのは？",back:"動作の向かう先・相手・対象。"},
+{id:"c16",topic:"keigo",front:"丁寧語が丁寧さを向けるのは？",back:"聞き手。丁寧語だけでは主語は決まらない。"},
+{id:"c17",topic:"keigo",front:"地の文／会話文の敬意の出発点は？",back:"地の文＝語り手・作者側。会話文＝発言している話し手。"},
+{id:"c18",topic:"usage",front:"本動詞と補助動詞の分岐点は？",back:"その語自体が中心動作を担うか。前の動詞だけで動作が成立するなら補助動詞の可能性。"},
+{id:"c19",topic:"usage",front:"尊敬の「たまふ」と謙譲の「たまふ」の活用は？",back:"尊敬＝四段活用。謙譲＝下二段活用。"},
+{id:"c20",topic:"usage",front:"「たまへば」の二通りの読みは？",back:"四段の已然形＋ば＝〜すると／ので。下二段の未然形＋ば＝もし〜なら。"},
+{id:"c21",topic:"usage",front:"「奉る・参る」の注意点は？",back:"基本は謙譲。ただし高位の人物の衣食乗の動作では尊敬用法がある。"},
+{id:"c22",topic:"usage",front:"「聞こゆ」の主な意味の分岐は？",back:"音が聞こえる／評判になる／高位の相手に申し上げる。"},
+{id:"c23",topic:"dani",front:"「だに」「まいて」の基本の意味は？",back:"だに＝〜でさえ。まいて＝まして。AでさえそうならBはなおさら。"},
+{id:"c24",topic:"vocab",front:"「ゆかし」の意味は？",back:"〜したい（知りたい・見たい・聞きたい等）。"},
+{id:"c25",topic:"vocab",front:"「めでたし」「ありがたし」の意味は？",back:"めでたし＝すばらしい。ありがたし＝めったにない／すばらしい。"}
+];
+
+const NOTE_HTML = [
+{title:"最初に使う識別5ステップ",body:"<ol><li>対象語を正確に囲む。副詞の一部ではないか確認。</li><li>直前の語の品詞・活用形を見る。</li><li>直後の助動詞・助詞・語句を見る。</li><li>候補ごとの訳を仮に入れて比較する。</li><li>主語・情報源・人物関係・前後の出来事で確定する。</li></ol><div class='callout'>答えだけでなく「直前が〇〇形なので候補はA・B。後ろに△△が続き、文脈が□□なのでA」と根拠を言葉にする。</div>"},
+{title:"「なり」4種類の識別",body:"<table class='note-table'><tr><th>候補</th><th>基本</th><th>見分け</th></tr><tr><td>断定の助動詞</td><td>〜である</td><td>体言・連体形に付く</td></tr><tr><td>伝聞・推定の助動詞</td><td>〜ということだ／〜ようだ</td><td>終止形（ラ変型は連体形）。音・人づて・状況が手がかり</td></tr><tr><td>形容動詞ナリ活用語尾</td><td>静かだ・立派だ</td><td>「静かなり」のように一語の形容動詞</td></tr><tr><td>動詞「なる」</td><td>〜になる</td><td>変化を表し、後ろに「ぬ」「たり」などが続く場合も</td></tr></table><p><b>断定と伝聞・推定が重なる場合：</b>「〜である」と「〜ようだ」を入れ、情報源・視点を確認する。形だけで決めない。</p>"},
+{title:"「に」6種類と判定フロー",body:"<table class='note-table'><tr><th>候補</th><th>目安</th></tr><tr><td>完了「ぬ」の連用形</td><td>動詞連用形＋に＋けり／き等</td></tr><tr><td>断定「なり」の連用形</td><td>「〜である」と置き換えられる</td></tr><tr><td>格助詞</td><td>場所・時間・対象・手段・原因など</td></tr><tr><td>接続助詞</td><td>連体形＋に。〜すると／ところ／ので／のに</td></tr><tr><td>ナリ活用連用形</td><td>「静かなり」→「静かに」</td></tr><tr><td>副詞の一部</td><td>すでに・つひに・げに等。全体で捉える</td></tr></table><p><b>例外：</b>「泣きに泣く」は動作の反復による強意。「高位の人物を表す語＋に＋尊敬語」で主格の「に」と解釈する型もある。</p>"},
+{title:"「る・らる」接続と4つの意味",body:"<p><b>接続：</b>四段・ナ変・ラ変の未然形＋る。それ以外の未然形＋らる。</p><table class='note-table'><tr><th>意味</th><th>中心の判断材料</th></tr><tr><td>受身</td><td>動作を受ける側が主語。動作主が「に」等で示されることも</td></tr><tr><td>尊敬</td><td>主語が高位の人物で、その動作を高める</td></tr><tr><td>可能</td><td>「え〜ず」などの構文が強い手がかり</td></tr><tr><td>自発</td><td>思い出す・感じるなど、意志によらず自然に起こる</td></tr></table><p>判定の補助順は、打消構文→心理・感覚動詞→主語の身分→受身の動作主。これは候補を絞る順番であり、絶対ルールではない。</p>"},
+{title:"尊敬・謙譲・丁寧と敬意の方向",body:"<table class='note-table'><tr><th>種類</th><th>高める対象</th><th>関係</th></tr><tr><td>尊敬語</td><td>動作主（主語）</td><td>高位の人が動作をする</td></tr><tr><td>謙譲語</td><td>動作の向かう先・相手</td><td>低位の人が高位の人に動作を向ける</td></tr><tr><td>丁寧語</td><td>聞き手</td><td>話し手が聞き手に丁寧に述べる</td></tr></table><ol><li>主語S・客体O/Cを補う。</li><li>誰が誰を高めているかを考える。</li><li>尊敬・謙譲・丁寧を判定する。</li><li>地の文なら語り手、会話文なら話し手を敬意の出発点にする。</li><li>前後の行動・場面・人物関係と照合する。</li></ol><div class='callout'>尊敬語＝主語を高める。謙譲語＝動作の相手を高める。丁寧語＝聞き手に丁寧。</div>"},
+{title:"本動詞・補助動詞、たまふ",body:"<p><b>本動詞：</b>その語自体が中心となる動作・状態を表す。例「扇を給ふ」。</p><p><b>補助動詞：</b>直前の動詞に付き、敬意・丁寧さを加える。例「扇を広げ給ふ」。中心動作は「広げる」。</p><p><b>たまふ：</b>尊敬は四段活用（たまは・たまひ・たまふ・たまふ・たまへ・たまへ）。謙譲は下二段活用（たまへ・たまへ・たまふ・たまふる・たまふれ・たまへよ）。</p><p><b>「たまへば」：</b>尊敬四段の已然形＋ばなら「〜すると／ので」。謙譲下二段の未然形＋ばなら「もし〜なら」。形が同じなので、ばの意味と文脈を確認。</p>"},
+{title:"奉る・参る・侍り／候ふ・聞こゆ",body:"<ul><li><b>奉る：</b>本動詞は基本的に謙譲「差し上げる」。高位の人物の衣食乗の動作では尊敬「召し上がる／お召しになる／お乗りになる」となる場合がある。補助動詞は「〜し申し上げる」。</li><li><b>参る：</b>本動詞は謙譲「参上する」。高位の人物の衣食乗の動作では尊敬用法がある。補助動詞は謙譲「〜し申し上げる」。</li><li><b>侍り・候ふ：</b>本動詞は「あります／おります」「お仕え申し上げる」など。補助動詞は丁寧「〜です／ます／ございます」。</li><li><b>聞こゆ：</b>音・声が届く「聞こえる」、世間に知られる「評判になる」、高位の相手へ伝える謙譲「申し上げる」。</li></ul><p>語だけで意味を固定せず、語の意味→本動詞／補助動詞→敬語の種類→敬意の対象の順で確定する。</p>"},
+{title:"「だに〜まいて」の構文",body:"<p><b>Aだに：</b>Aでさえ。Aを最低限の例・極端な例として提示する。</p><p><b>まいて：</b>まして。AよりBの方がなおさら当然・程度が強いとつなぐ。</p><ol><li>「だに」の前後からAを探す。</li><li>「まいて」の後ろからBを探す。</li><li>AとBのどちらが程度の強い側か比べる。</li><li>省略があれば前後の対比から補う。ただし根拠なく補わない。</li></ol><p>関連表現として「すら〜いはんや」も確認。</p>"},
+{title:"重要単語・意味の分岐",body:"<table class='note-table'><tr><th>語</th><th>確認した意味</th></tr><tr><td>やうやう</td><td>だんだん／さまざま</td></tr><tr><td>あく</td><td>満足する</td></tr><tr><td>いかでか</td><td>どうして〜か（疑問・反語）／なんとかして</td></tr><tr><td>めでたし</td><td>すばらしい</td></tr><tr><td>ゆかし</td><td>〜したい（知りたい等）</td></tr><tr><td>いみじ</td><td>非常に・たいへん（良否は文脈）</td></tr><tr><td>あやし</td><td>不思議だ・奇妙だ／身分が低い・みすぼらしい</td></tr><tr><td>をかし</td><td>興味深い／美しい・かわいい／趣深い／滑稽だ等</td></tr><tr><td>ぐす</td><td>連れて行く／連れ添う・結婚する</td></tr><tr><td>ながむ</td><td>物思いにふけりながら眺める／朗詠する</td></tr><tr><td>なやむ</td><td>悩む／病気になる</td></tr><tr><td>うす</td><td>消える・いなくなる／死ぬ</td></tr><tr><td>こころもとなし</td><td>はっきりしない／不安・気がかり／待ち遠しい</td></tr><tr><td>ふみ</td><td>手紙／書物／学問</td></tr><tr><td>おぼえ</td><td>評判／寵愛</td></tr><tr><td>ありがたし</td><td>めったにない／すばらしい</td></tr><tr><td>ものす</td><td>いる・ある／する（文脈で補う）</td></tr></table><div class='callout'>多義語は一つの訳だけで覚えない。誰が何をしているか、場面・対象・前後の感情から意味を選ぶ。</div>"}
+];
+
+const DB_KEY = "kobun_study_v1";
+function freshDB(){return {questions:{},cards:{},logs:[],xp:0,streak:0,lastDay:"",started:0};}
+function loadDB(){
+  try{
+    const raw=localStorage.getItem(DB_KEY);
+    if(!raw)return freshDB();
+    const p=JSON.parse(raw);
+    return Object.assign(freshDB(),p,{questions:p.questions||{},cards:p.cards||{},logs:Array.isArray(p.logs)?p.logs:[]});
+  }catch(e){return freshDB();}
+}
+let db=loadDB();
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){}}
+function dayKey(d){const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function plusDays(ts,n){return ts+n*86400000;}
+function markStudyDay(){
+  const t=dayKey(), y=dayKey(new Date(Date.now()-86400000));
+  if(db.lastDay!==t){db.streak=db.lastDay===y?Math.max(1,db.streak+1):1;db.lastDay=t;}
+  db.started++;
+}
+function qState(id){return db.questions[id]||{attempts:0,correct:0,lapses:0,streak:0,due:0,last:0};}
+function cState(id){return db.cards[id]||{seen:0,streak:0,lapses:0,due:0,last:0};}
+function dueQuestions(){return QUESTIONS.filter(q=>qState(q.id).attempts>0&&qState(q.id).due<=Date.now()).sort((a,b)=>qState(a.id).due-qState(b.id).due);}
+function dueCards(){return CARDS.filter(c=>cState(c.id).seen>0&&cState(c.id).due<=Date.now());}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function uniqueById(arr){const seen=new Set();return arr.filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true;});}
+function chooseQuestions(mode,count,topic,ids){
+  if(ids)return ids.map(id=>QUESTIONS.find(q=>q.id===id)).filter(Boolean);
+  if(topic){const all=QUESTIONS.filter(q=>q.topic===topic);return all.sort((a,b)=>qState(a.id).due-qState(b.id).due);}
+  const due=dueQuestions();
+  const weak=QUESTIONS.filter(q=>qState(q.id).lapses>0).sort((a,b)=>qState(b.id).lapses-qState(a.id).lapses);
+  const unseen=shuffle(QUESTIONS.filter(q=>qState(q.id).attempts===0));
+  let pool=[];
+  if(mode==="weak"){pool=uniqueById(weak.concat(due,unseen));}
+  else{pool=uniqueById(due.concat(weak,unseen,shuffle(QUESTIONS)));}
+  return pool.slice(0,count);
+}
+let currentTab="home", quiz=null, cardRun=null, pickedTopic="";
+const NAV=[["home","⌂","ホーム"],["practice","✓","演習"],["cards","▤","カード"],["notes","▣","要点"],["records","◷","記録"]];
+const causeNames=[["接続","接続形・活用形を見誤った"],["意味","候補の意味を混同した"],["文脈","主語・情報源・前後関係を見落とした"],["敬意方向","主語・相手・聞き手を取り違えた"]];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[c]));}
+function topicName(id){return (TOPICS.find(t=>t.id===id)||{}).name||id;}
+function speak(txt){
+  try{
+    if(window.StudyBridge&&window.StudyBridge.speak){window.StudyBridge.speak(String(txt),100);return;}
+    if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt));u.lang="ja-JP";window.speechSynthesis.speak(u);}
+  }catch(e){}
+}
+function stopSpeak(){try{if(window.StudyBridge&&window.StudyBridge.stop)window.StudyBridge.stop();else if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}
+function renderNav(){
+  document.getElementById("nav").innerHTML=NAV.map(n=>'<button class="'+(currentTab===n[0]?'active':'')+'" onclick="goTab(\\''+n[0]+'\\')"><span class="ico">'+n[1]+'</span>'+n[2]+'</button>').join("");
+}
+function goTab(t){stopSpeak();quiz=null;cardRun=null;currentTab=t;render();}
+function render(){
+  const now=new Date();
+  document.getElementById("today-label").innerHTML=now.getFullYear()+"."+String(now.getMonth()+1).padStart(2,"0")+"."+String(now.getDate()).padStart(2,"0")+"<br>学習を積み重ねる";
+  renderNav();
+  const app=document.getElementById("app");
+  if(currentTab==="home")app.innerHTML=homeHTML();
+  else if(currentTab==="practice")app.innerHTML=practiceHTML();
+  else if(currentTab==="cards")app.innerHTML=cardsHTML();
+  else if(currentTab==="notes")app.innerHTML=notesHTML();
+  else app.innerHTML=recordsHTML();
+}
+function topicAccuracy(topic){
+  const qs=QUESTIONS.filter(q=>!topic||q.topic===topic);
+  let a=0,c=0;qs.forEach(q=>{a+=qState(q.id).attempts;c+=qState(q.id).correct;});
+  return a?Math.round(c/a*100):0;
+}
+function homeHTML(){
+  const due=dueQuestions().length, newCount=QUESTIONS.filter(q=>qState(q.id).attempts===0).length;
+  const dueC=dueCards().length;
+  const totalAttempt=QUESTIONS.reduce((s,q)=>s+qState(q.id).attempts,0);
+  const mastered=QUESTIONS.filter(q=>qState(q.id).streak>=2).length;
+  const rows=TOPICS.map(t=>{const n=QUESTIONS.filter(q=>q.topic===t.id).length;const done=QUESTIONS.filter(q=>q.topic===t.id&&qState(q.id).attempts>0).length;const acc=topicAccuracy(t.id);return '<div class="topic-row"><div class="topic-name">'+t.name+'</div><div class="bar"><i style="width:'+Math.round(done/n*100)+'%"></i></div><div class="topic-meta">'+done+'/'+n+'</div></div>';}).join("");
+  return '<section class="hero"><div class="eyebrow" style="color:#e3c68f">TODAY’S STUDY</div><h1>古文を、根拠から<br>読める力に。</h1><p>まずは今日の復習から。知識を思い出し、判断の手順を自分のものにする。</p><div class="hero-line"><div class="hero-count"><strong>'+due+'</strong>問が復習どき<br><span style="font-size:10px;color:#aeb8bd">未学習 '+newCount+'問 · カード復習 '+dueC+'枚</span></div><button class="primary" onclick="startQuiz(12,\'daily\')">今日の12問 →</button></div></section>'+
+  '<div class="stat-grid"><div class="stat"><div class="num">'+db.streak+'</div><div class="lbl">連続学習日数</div></div><div class="stat"><div class="num">'+db.xp+'</div><div class="lbl">獲得ポイント</div></div><div class="stat"><div class="num">'+mastered+'</div><div class="lbl">安定した問題</div></div></div>'+
+  '<h2>すぐ始める</h2><div class="mini-actions"><button class="action-card" onclick="startQuiz(5,\\'daily\\')"><strong>5分だけ演習</strong><span>短い時間で復習を切らさない</span></button><button class="action-card" onclick="startQuiz(12,\\'weak\\')"><strong>苦手を集中攻略</strong><span>過去の誤答・迷った問題を優先</span></button><button class="action-card" onclick="startCards()"><strong>暗記カード</strong><span>即答・迷った・不明で復習間隔を調整</span></button><button class="action-card" onclick="goTab(\\'notes\\')"><strong>要点を3分確認</strong><span>識別の判定フローと敬語の方向</span></button></div>'+
+  '<h2>学習の進み具合</h2><div class="panel"><div class="panel-head"><h3>分野別の演習着手</h3><span class="pill">全'+QUESTIONS.length+'問</span></div><div class="topic-list">'+rows+'</div><p class="tiny" style="margin:12px 0 0">問題数は分野ごとの収録数。未着手の分野を見つけて、学習の偏りを防ぐ。</p></div>'+
+  '<div class="panel"><div class="panel-head"><h3>今日の学習手順</h3><span class="pill">目安15分</span></div><div class="list-line"><span>① 復習どきの問題を解く</span><b>5分</b></div><div class="list-line"><span>② 新しい問題で判断を試す</span><b>7分</b></div><div class="list-line"><span>③ 間違いの原因を一つ選ぶ</span><b>3分</b></div><p class="tiny" style="margin:10px 0 0">「正解したか」だけでなく、接続・意味・文脈・敬意方向のどこで迷ったかを残す。</p></div>'+
+  '<div class="footer-note">このアプリの問題は、確認済み復習ノートの内容に沿って新規作成した演習です。未確認範囲の知識は収録していません。</div>';
+}
+function startQuiz(count,mode,topic,ids){
+  const items=chooseQuestions(mode,count,topic,ids);
+  if(!items.length){alert("この条件の問題はありません。別の分野を選んでください。");return;}
+  markStudyDay();
+  quiz={items:items,idx:0,answered:false,selected:-1,missed:[],causes:{},correct:0,mode:mode||"daily"};
+  currentTab="practice";render();
+}
+function practiceHTML(){
+  if(quiz)return quizHTML();
+  const due=dueQuestions().length, weak=QUESTIONS.filter(q=>qState(q.id).lapses>0).length;
+  const topicButtons=TOPICS.map(t=>'<button class="chip '+(pickedTopic===t.id?'active':'')+'" onclick="pickTopic(\\''+t.id+'\\')">'+t.short+' ('+QUESTIONS.filter(q=>q.topic===t.id).length+')</button>').join("");
+  return '<div class="section-title"><div><div class="eyebrow">PRACTICE</div><h1>演習する</h1><div class="sub">4択で判定し、根拠まで確認する。</div></div></div>'+
+  '<div class="panel"><div class="panel-head"><h3>復習の優先順位</h3><span class="pill">自動選定</span></div><div class="list-line"><span>復習どき</span><b>'+due+'問</b></div><div class="list-line"><span>過去に間違えた問題</span><b>'+weak+'問</b></div><div class="list-line"><span>未挑戦</span><b>'+QUESTIONS.filter(q=>qState(q.id).attempts===0).length+'問</b></div><button class="primary" style="width:100%;margin-top:12px" onclick="startQuiz(12,\\'daily\\')">復習を優先して12問解く</button></div>'+
+  '<div class="panel"><h3>苦手だけを解く</h3><p class="sub">間違えた問題を優先し、同じ誤りを繰り返している分野を確認する。</p><button class="secondary" style="width:100%" onclick="startQuiz(15,\\'weak\\')">苦手演習を開始</button></div>'+
+  '<h2>分野を指定して演習</h2><div class="tag-row">'+topicButtons+'</div><div class="panel" style="margin-top:13px"><div class="panel-head"><h3>'+(pickedTopic?topicName(pickedTopic):"分野を選択")+'</h3><span class="pill">'+(pickedTopic?QUESTIONS.filter(q=>q.topic===pickedTopic).length+"問":"テーマ別")+'</span></div><p class="sub">特定の分野だけをまとめて解く。出題順は固定せず、復習状況を考慮する。</p><button class="primary" style="width:100%" '+(pickedTopic?'':'disabled')+' onclick="startQuiz(99,\\'topic\\',\\''+(pickedTopic||'')+'\\')">この分野を演習</button></div>';
+}
+function pickTopic(t){pickedTopic=t;render();}
+function quizHTML(){
+  if(quiz.idx>=quiz.items.length)return quizFinishHTML();
+  const q=quiz.items[quiz.idx], pct=Math.round(quiz.idx/quiz.items.length*100);
+  const s=quiz.answered;
+  const opts=q.opts.map((o,i)=>{
+    let cls="option";
+    if(s&&i===q.a)cls+=" correct";
+    else if(s&&i===quiz.selected)cls+=" wrong";
+    return '<button class="'+cls+'" '+(s?'disabled':'')+' onclick="answerQuestion('+i+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o)+'</span></button>';
+  }).join("");
+  let feedback="";
+  if(s){
+    const good=quiz.selected===q.a;
+    let causeButtons="";
+    if(!good){
+      causeButtons='<div class="answer-label">どこで迷った？（誤答原因を記録）</div><div class="cause-list">'+causeNames.map(c=>'<button class="cause '+(quiz.causes[q.id]===c[0]?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\''+c[0]+'\\')">'+c[0]+'</button>').join("")+'</div>';
+    }else{
+      causeButtons='<div class="answer-label">自信の確認</div><div class="cause-list"><button class="cause '+(quiz.causes[q.id]==="根拠まで言えた"?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\'根拠まで言えた\\')">根拠まで言えた</button><button class="cause '+(quiz.causes[q.id]==="正解したが迷った"?'selected':'')+'" onclick="setCause(\\''+q.id+'\\',\\'正解したが迷った\\')">正解したが迷った</button></div>';
+    }
+    feedback='<div class="answer-box '+(good?'good':'bad')+'"><div class="answer-title">'+(good?'正解。判断の根拠を確認しよう':'不正解。正解は '+String.fromCharCode(65+q.a)+'')+'</div><div class="answer-label">解説</div><p>'+esc(q.why)+'</p><div class="answer-label">判断の根拠</div><p>'+esc(q.basis)+'</p>'+causeButtons+'<div class="feedback-actions"><button class="primary" onclick="nextQuestion()">'+(quiz.idx+1===quiz.items.length?'結果を見る':'次の問題へ')+' →</button></div></div>';
+  }
+  return '<div class="section-title"><div><div class="eyebrow">PRACTICE / '+esc(topicName(q.topic))+'</div><h1>4択演習</h1></div><button class="audio-btn" onclick="speak(\\''+esc(q.q).replace(/'/g,"\\\\'")+'\\')">読み上げ</button></div>'+
+  '<div class="progress-track" style="margin-bottom:13px"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="question-card"><div class="q-top"><span class="q-count">'+(quiz.idx+1)+' / '+quiz.items.length+' 問目</span><span class="q-type">'+esc(topicName(q.topic))+'</span></div><p class="q-text">'+esc(q.q)+'</p><div class="options">'+opts+'</div>'+feedback+'</div>'+
+  '<div class="feedback-actions" style="margin-top:12px"><button class="ghost" onclick="quitQuiz()">演習を中断</button></div>';
+}
+function answerQuestion(i){
+  if(!quiz||quiz.answered)return;
+  const q=quiz.items[quiz.idx], old=qState(q.id), correct=i===q.a, now=Date.now();
+  const st=Object.assign({},old);st.attempts++;st.last=now;
+  if(correct){st.correct++;st.streak++;const intervals=[1,3,7,14,30];st.interval=intervals[Math.min(st.streak-1,4)];st.due=plusDays(now,st.interval);db.xp+=15;quiz.correct++;}
+  else{st.lapses++;st.streak=0;st.interval=1;st.due=plusDays(now,1);quiz.missed.push(q.id);}
+  db.questions[q.id]=st;
+  db.logs.push({at:now,id:q.id,topic:q.topic,ok:correct,cause:""});
+  if(db.logs.length>1600)db.logs=db.logs.slice(-1600);
+  quiz.answered=true;quiz.selected=i;saveDB();render();
+}
+function setCause(id,cause){
+  quiz.causes[id]=cause;
+  const qst=qState(id);
+  if(cause==="正解したが迷った"){
+    qst.streak=0;qst.interval=1;qst.due=plusDays(Date.now(),1);db.questions[id]=qst;
+  }
+  const log=db.logs.slice().reverse().find(x=>x.id===id);
+  if(log)log.cause=cause;
+  saveDB();render();
+}
+function nextQuestion(){quiz.idx++;quiz.answered=false;quiz.selected=-1;render();}
+function quitQuiz(){if(confirm("ここまでの回答は保存されています。演習を終了しますか？")){quiz=null;currentTab="home";render();}}
+function quizFinishHTML(){
+  const n=quiz.items.length, pct=Math.round(quiz.correct/n*100), missed=uniqueById(quiz.missed.map(id=>QUESTIONS.find(q=>q.id===id)).filter(Boolean));
+  return '<div class="panel finish"><div class="eyebrow">SESSION COMPLETE</div><div class="big">✦</div><h2>今日の演習が完了</h2><p>'+n+'問中 '+quiz.correct+'問正解 · 正答率 '+pct+'%</p><div class="stat-grid"><div class="stat"><div class="num">'+quiz.correct+'</div><div class="lbl">正解</div></div><div class="stat"><div class="num">'+missed.length+'</div><div class="lbl">要復習</div></div><div class="stat"><div class="num">+'+(quiz.correct*15)+'</div><div class="lbl">ポイント</div></div></div><p>'+(missed.length?'間違えた問題は翌日の復習に登録しました。今のうちにもう一度解き直すこともできます。':'全問正解。次は少し日を空けて、忘れていないか確認しよう。')+'</p>'+(missed.length?'<button class="primary" style="width:100%;margin-bottom:9px" onclick="retryMissed()">間違えた '+missed.length+' 問をもう一度解く</button>':'')+'<button class="secondary" style="width:100%" onclick="closeQuiz()">ホームに戻る</button></div>';
+}
+function retryMissed(){const ids=quiz.missed.slice();quiz=null;startQuiz(ids.length,"retry",null,ids);}
+function closeQuiz(){quiz=null;currentTab="home";render();}
+
+function chooseCards(){
+  const due=dueCards(), unseen=CARDS.filter(c=>cState(c.id).seen===0);
+  return uniqueById(due.concat(shuffle(unseen),shuffle(CARDS))).slice(0,10);
+}
+function startCards(){
+  const items=chooseCards();
+  if(!items.length){alert("カードがありません。");return;}
+  markStudyDay();cardRun={items:items,idx:0,revealed:false};currentTab="cards";render();
+}
+function cardsHTML(){
+  if(!cardRun){
+    const due=dueCards().length, fresh=CARDS.filter(c=>cState(c.id).seen===0).length;
+    return '<div class="section-title"><div><div class="eyebrow">FLASH CARDS</div><h1>暗記カード</h1><div class="sub">4択演習の補助。短い問いで要点を想起する。</div></div></div><div class="panel"><div class="record-grid"><div class="record-card"><strong>'+due+'</strong><span>復習どき</span></div><div class="record-card"><strong>'+fresh+'</strong><span>未確認カード</span></div></div><button class="primary" style="width:100%;margin-top:14px" onclick="startCards()">カードを10枚確認する</button></div><div class="panel"><h3>評価の目安</h3><div class="list-line"><span style="color:var(--green);font-weight:800">◎ 即答できた</span><span>次回までの間隔を延ばす</span></div><div class="list-line"><span style="color:#92713a;font-weight:800">△ 迷った</span><span>翌日にもう一度確認</span></div><div class="list-line"><span style="color:var(--red);font-weight:800">× 不明</span><span>翌日の復習対象へ</span></div></div><p class="tiny">答えを見たあとも問題文を残し、表裏を行き来できる構成。</p>';
+  }
+  if(cardRun.idx>=cardRun.items.length)return '<div class="panel finish"><div class="eyebrow">CARD REVIEW COMPLETE</div><div class="big">▤</div><h2>カード確認が完了</h2><p>'+cardRun.items.length+'枚を確認しました。</p><button class="primary" style="width:100%" onclick="closeCards()">カード一覧へ</button></div>';
+  const c=cardRun.items[cardRun.idx], back=cardRun.revealed;
+  return '<div class="section-title"><div><div class="eyebrow">FLASH CARD</div><h1>暗記カード</h1></div><span class="q-count">'+(cardRun.idx+1)+' / '+cardRun.items.length+'</span></div><div class="progress-track" style="margin-bottom:13px"><i style="width:'+Math.round(cardRun.idx/cardRun.items.length*100)+'%"></i></div><div class="card-stage" onclick="flipCard()"><div><div class="card-small">'+(back?'ANSWER':'QUESTION')+' · '+esc(topicName(c.topic))+'</div><div class="card-word">'+esc(c.front)+'</div>'+(back?'<div class="card-back">'+esc(c.back)+'</div>':'<div class="card-back" style="font-size:12px;color:#c1c8ca">タップして答えを確認</div>')+'</div></div><div class="btn-row" style="margin:13px 0"><button class="ghost" onclick="speak(\\''+esc(back?c.back:c.front).replace(/'/g,"\\\\'")+'\\')">読み上げ</button><button class="ghost" onclick="flipCard()">'+(back?'問題をもう一度見る':'答えを見る')+'</button></div>'+(back?'<div class="rating-row"><button onclick="rateCard(\\'easy\\')">◎ 即答</button><button onclick="rateCard(\\'hard\\')">△ 迷った</button><button onclick="rateCard(\\'again\\')">× 不明</button></div>':'<p class="tiny" style="text-align:center">答えを見るまで自己評価はできません。</p>')+'<div class="feedback-actions"><button class="ghost" onclick="quitCards()">カードを終了</button></div>';
+}
+function flipCard(){if(!cardRun)return;cardRun.revealed=!cardRun.revealed;render();}
+function rateCard(level){
+  const c=cardRun.items[cardRun.idx], old=cState(c.id), now=Date.now(), st=Object.assign({},old);
+  st.seen++;st.last=now;
+  if(level==="easy"){st.streak++;st.interval=[1,3,7,14,30][Math.min(st.streak-1,4)];st.due=plusDays(now,st.interval);}
+  else if(level==="hard"){st.streak=0;st.lapses++;st.interval=1;st.due=plusDays(now,1);}
+  else{st.streak=0;st.lapses++;st.interval=1;st.due=plusDays(now,1);}
+  db.cards[c.id]=st;saveDB();cardRun.idx++;cardRun.revealed=false;render();
+}
+function quitCards(){cardRun=null;currentTab="home";render();}
+function closeCards(){cardRun=null;currentTab="home";render();}
+function notesHTML(){
+  return '<div class="section-title"><div><div class="eyebrow">QUICK NOTES</div><h1>要点ノート</h1><div class="sub">詳しい説明は開いて確認。覚えるのは判定の順番。</div></div></div><div class="panel"><h3>迷ったらこの順番</h3><div class="list-line"><b>① 対象語を囲む</b><span class="tiny">切り出しミスを防ぐ</span></div><div class="list-line"><b>② 直前の形を見る</b><span class="tiny">接続で候補を絞る</span></div><div class="list-line"><b>③ 直後の語を見る</b><span class="tiny">後続との関係を確認</span></div><div class="list-line"><b>④ 仮の訳を入れる</b><span class="tiny">候補を比較する</span></div><div class="list-line"><b>⑤ 文脈で確定する</b><span class="tiny">主語・情報源・敬意</span></div></div><div class="note-list">'+NOTE_HTML.map((n,i)=>'<details class="note" '+(i===0?'open':'')+'><summary>'+esc(n.title)+'</summary><div class="note-body">'+n.body+'</div></details>').join("")+'</div><div class="footer-note">「まし」の構文・未確認の入試問題など、元資料で確認できなかった範囲は追加していません。</div>';
+}
+function recordsHTML(){
+  const attempts=QUESTIONS.reduce((s,q)=>s+qState(q.id).attempts,0),correct=QUESTIONS.reduce((s,q)=>s+qState(q.id).correct,0),lapses=QUESTIONS.reduce((s,q)=>s+qState(q.id).lapses,0);
+  const rate=attempts?Math.round(correct/attempts*100):0;
+  const rows=TOPICS.map(t=>{
+    const qs=QUESTIONS.filter(q=>q.topic===t.id),a=qs.reduce((s,q)=>s+qState(q.id).attempts,0),c=qs.reduce((s,q)=>s+qState(q.id).correct,0),w=qs.reduce((s,q)=>s+qState(q.id).lapses,0);
+    return '<div class="list-line"><span><b>'+t.name+'</b><br><span class="tiny">'+a+'回解答 · 誤答 '+w+'</span></span><b>'+(a?Math.round(c/a*100):'—')+'%</b></div>';
+  }).join("");
+  const cSeen=CARDS.filter(c=>cState(c.id).seen>0).length;
+  return '<div class="section-title"><div><div class="eyebrow">YOUR PROGRESS</div><h1>学習記録</h1><div class="sub">正解数だけでなく、繰り返した分野を確認。</div></div></div><div class="record-grid"><div class="record-card"><strong>'+db.streak+'日</strong><span>連続学習</span></div><div class="record-card"><strong>'+rate+'%</strong><span>累計正答率</span></div><div class="record-card"><strong>'+attempts+'</strong><span>演習回数</span></div><div class="record-card"><strong>'+lapses+'</strong><span>誤答・要復習記録</span></div></div><div class="panel"><div class="panel-head"><h3>分野別の定着状況</h3><span class="pill">正答率</span></div>'+rows+'</div><div class="panel"><div class="panel-head"><h3>暗記カード</h3><span class="pill">'+cSeen+'/'+CARDS.length+'枚確認済み</span></div><div class="bar"><i style="width:'+Math.round(cSeen/CARDS.length*100)+'%"></i></div><p class="tiny" style="margin:9px 0 0">カードは即答できたか、迷ったか、不明かによって復習時期を調整。</p></div><div class="panel"><h3>記録の保存について</h3><p class="sub">演習結果・カード評価・学習日数はこの端末内に保存されます。アプリのデータ消去やアンインストールで記録が消える場合があります。</p><button class="danger" onclick="resetProgress()">学習記録をリセット</button></div><div class="footer-note">正答率はこれまでの累計回答に基づきます。収録問題数が少ない分野の割合は、数問の結果で大きく変動します。</div>';
+}
+function resetProgress(){
+  if(!confirm("端末内の演習記録・カード評価・ポイントをすべて消します。この操作は元に戻せません。よろしいですか？"))return;
+  db=freshDB();saveDB();render();
+}
+window.onNativeBack=function(){
+  stopSpeak();
+  if(quiz||cardRun){if(confirm("学習画面を終了しますか？ここまでの回答は保存されています。")){quiz=null;cardRun=null;currentTab="home";render();}return;}
+  if(currentTab!=="home"){goTab("home");return;}
+};
+render();
+</script>
+</body>
+</html>
