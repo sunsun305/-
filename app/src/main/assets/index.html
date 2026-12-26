@@ -562,9 +562,9 @@ function quizHTML(){
     }
     feedback='<div class="answer-box '+(good?'good':'bad')+'"><div class="answer-title">'+(good?'正解。判断の根拠を確認しよう':'不正解。正解は '+String.fromCharCode(65+q.a)+'')+'</div><div class="answer-label">解説</div><p>'+esc(q.why)+'</p><div class="answer-label">判断の根拠</div><p>'+esc(q.basis)+'</p>'+causeButtons+'<div class="feedback-actions"><button class="primary" onclick="nextQuestion()">'+(quiz.idx+1===quiz.items.length?'結果を見る':'次の問題へ')+' →</button></div></div>';
   }
-  return '<div class="section-title"><div><div class="eyebrow">PRACTICE / '+esc(topicName(q.topic))+'</div><h1>4択演習</h1></div><button class="audio-btn" onclick="speak(\''+esc(q.q).replace(/'/g,"\\\'")+'\')">読み上げ</button></div>'+
+  return '<div class="section-title"><div><div class="eyebrow">'+(quiz.mode==="quest"?(QUEST_STAGES.find(st=>st.id===quiz.stageId)||{}).name||"CHAPTER QUEST":quiz.mode==="boss"?"FINAL BOSS":"PRACTICE")+' / '+esc(topicName(q.topic))+'</div><h1>'+(quiz.mode==="quest"?"章クエスト":quiz.mode==="boss"?"最終試験":"4択演習")+'</h1></div><button class="audio-btn" onclick="speak(\''+esc(q.q).replace(/'/g,"\\\'")+'\')">読み上げ</button></div>'+
   '<div class="progress-track" style="margin-bottom:13px"><i style="width:'+pct+'%"></i></div>'+
-  '<div class="question-card"><div class="q-top"><span class="q-count">'+(quiz.idx+1)+' / '+quiz.items.length+' 問目</span><span class="q-type">'+esc(topicName(q.topic))+'</span></div><p class="q-text">'+esc(q.q)+'</p><div class="options">'+opts+'</div>'+feedback+'</div>'+
+  '<div class="question-card"><div class="q-top"><span class="q-count">'+(quiz.idx+1)+' / '+quiz.items.length+' 問目</span><span class="combo-pill">連続正解 '+(quiz.combo||0)+'</span><span class="q-type">'+esc(topicName(q.topic))+'</span></div><p class="q-text">'+esc(q.q)+'</p><div class="options">'+opts+'</div>'+feedback+'</div>'+
   '<div class="feedback-actions" style="margin-top:12px"><button class="ghost" onclick="quitQuiz()">演習を中断</button></div>';
 }
 function answerQuestion(i){
