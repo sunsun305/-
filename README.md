@@ -33,3 +33,7 @@ GitHub Actionsの Android APK ワークフローがDebug APKを生成します�
 - ログイン・広告・外部解析なし
 - 学習記録は端末内保存
 - Androidの日本語Text-to-Speechを利用
+
+
+## APK署名の継続性
+GitHub Actionsではデバッグ署名鍵をActions Cacheに保存・再利用します。以後の同一アプリID版で署名が変わらないよう、初回キャッシュ作成後のビルドでも確認します。
