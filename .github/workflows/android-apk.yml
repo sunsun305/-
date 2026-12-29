@@ -47,11 +47,37 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import pathlib, re
+          import collections, json, pathlib, re
           source = pathlib.Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
           scripts = re.findall(r'<script>(.*?)</script>', source, re.S)
           if len(scripts) != 1:
               raise SystemExit(f'Expected one inline script, found {len(scripts)}')
+          match = re.search(r'const QUESTIONS = \[\s*(.*?)\s*\n\];', source, re.S)
+          if not match:
+              raise SystemExit('QUESTIONS array not found')
+          questions = [json.loads(line.strip().rstrip(',')) for line in match.group(1).splitlines() if line.strip()]
+          if len(questions) != 351:
+              raise SystemExit(f'Expected 351 questions, found {len(questions)}')
+          ids = [q.get('id') for q in questions]
+          if len(set(ids)) != len(ids) or any(not x for x in ids):
+              raise SystemExit('Question IDs are missing or duplicated')
+          expected_topics = {'subject','reverse','question','aux','certainty','setsu','wish','mashi','nari','ni','ruru','keigo','keigoAux','usage','dani','vocab'}
+          if {q.get('topic') for q in questions} != expected_topics:
+              raise SystemExit('Question topic coverage mismatch')
+          topic_answers = collections.defaultdict(collections.Counter)
+          for q in questions:
+              opts, answer = q.get('opts'), q.get('a')
+              if not isinstance(opts, list) or len(opts) != 4 or len(set(opts)) != 4:
+                  raise SystemExit(f'Invalid four-choice options: {q.get("id")}')
+              if not isinstance(answer, int) or answer not in range(4):
+                  raise SystemExit(f'Invalid answer index: {q.get("id")}')
+              if not q.get('why') or not q.get('basis'):
+                  raise SystemExit(f'Missing explanation or reasoning basis: {q.get("id")}')
+              topic_answers[q['topic']][answer] += 1
+          for topic, counts in topic_answers.items():
+              vals = [counts[i] for i in range(4)]
+              if max(vals) - min(vals) > 1:
+                  raise SystemExit(f'Answer positions are imbalanced in {topic}: {vals}')
           pathlib.Path('/tmp/kobun-app.js').write_text(scripts[0], encoding='utf-8')
           PY
           node --check /tmp/kobun-app.js
