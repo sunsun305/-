@@ -681,12 +681,19 @@ const NOTE_HTML = [
 ];
 
 const DB_KEY = "kobun_study_v1";
-function freshDB(){return {questions:{},cards:{},logs:[],xp:0,streak:0,lastDay:"",started:0,bestCombo:0,questClears:{},finalBossClear:false,achievements:{}};}
+const REVISED_QUESTION_IDS = ["rev11","question14","aux18","aux19","sub12","ni08","ke07","us09","wish07","ru29","setsu10","ma14","question06","certainty10"];
+function freshDB(){return {questionBankRevision:2,questions:{},cards:{},logs:[],xp:0,streak:0,lastDay:"",started:0,bestCombo:0,questClears:{},finalBossClear:false,achievements:{}};}
 function loadDB(){
   try{
     const raw=localStorage.getItem(DB_KEY);
     if(!raw)return freshDB();
     const p=JSON.parse(raw);
+    if(Number(p.questionBankRevision||1)<2){
+      p.questions=p.questions||{};
+      REVISED_QUESTION_IDS.forEach(id=>{delete p.questions[id];});
+      p.questionBankRevision=2;
+      try{localStorage.setItem(DB_KEY,JSON.stringify(p));}catch(e){}
+    }
     return Object.assign(freshDB(),p,{questions:p.questions||{},cards:p.cards||{},logs:Array.isArray(p.logs)?p.logs:[],questClears:p.questClears||{},achievements:p.achievements||{}});
   }catch(e){return freshDB();}
 }
