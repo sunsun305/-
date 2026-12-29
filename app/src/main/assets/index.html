@@ -686,7 +686,7 @@ function startQuest(stageId){
   currentTab="practice";render();
 }
 function startBoss(){
-  if(!allStagesCleared()){alert("全'+QUEST_STAGES.length+'章をクリアすると挑戦できます。");return;}
+  if(!allStagesCleared()){alert("全9章をクリアすると挑戦できます。");return;}
   const perTopic=TOPICS.map(t=>shuffle(QUESTIONS.filter(q=>q.topic===t.id)).slice(0,2));
   const items=shuffle(perTopic.flat());
   markStudyDay();
